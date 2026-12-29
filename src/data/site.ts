@@ -3,6 +3,7 @@ export const SITE = {
   shortName: 'Sney Media',
   domain: 'https://sneymedia.com',
   email: 'sneymedialtd@gmail.com',
+  gaMeasurementId: 'G-Z8Y7SYKH22',
   rcNumber: 'RC 9159158',
   rcDigits: '9159158',
   country: 'Nigeria',

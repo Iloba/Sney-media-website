@@ -26,6 +26,7 @@ const videoLabel = `Video testimonial from ${t.speaker} (${t.business})`;
       data-video-src={t.videoSrc}
       data-captions-src={t.captionsSrc}
       data-video-label={videoLabel}
+      data-video-business={t.business}
       class:list={[
         'group relative mx-auto aspect-[9/14] max-w-[320px] overflow-hidden bg-black lg:mx-0 lg:max-w-none',
         isDark ? 'border border-white/15' : 'border border-slate-200',
@@ -137,6 +138,7 @@ const videoLabel = `Video testimonial from ${t.speaker} (${t.business})`;
     const videoSrc = container.dataset.videoSrc;
     const captionsSrc = container.dataset.captionsSrc;
     const label = container.dataset.videoLabel || 'Client video testimonial';
+    const business = container.dataset.videoBusiness || '';
 
     playBtn?.addEventListener('click', () => {
       if (!videoSrc) return;
@@ -164,6 +166,20 @@ const videoLabel = `Video testimonial from ${t.speaker} (${t.business})`;
 
       container.innerHTML = '';
       container.appendChild(video);
+
+      video.addEventListener(
+        'play',
+        () => {
+          window.sneyTrack?.('video_play', {
+            video_title: label,
+            video_provider: 'self_hosted',
+            testimonial_client: business,
+            page_path: window.location.pathname,
+          });
+        },
+        { once: true }
+      );
+
       video.play().catch(() => {
         // Controls remain visible if browser blocks autoplay
       });

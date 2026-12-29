@@ -1,0 +1,359 @@
+---
+import { SITE } from '../data/site';
+
+const measurementId = SITE.gaMeasurementId;
+---
+
+<aside
+  id="sney-consent-banner"
+  data-consent-banner
+  data-measurement-id={measurementId}
+  role="region"
+  aria-label="Analytics preferences"
+  class="fixed inset-x-0 bottom-0 z-50 hidden border-t border-slate-200 bg-white text-charcoal shadow-[0_-4px_24px_rgba(17,24,39,0.08)]"
+>
+  <div class="site-container py-4 md:py-5">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+      <div class="max-w-2xl">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <p class="font-sans text-sm font-medium text-charcoal">Analytics preferences</p>
+          <span
+            data-consent-status
+            class="hidden text-xs font-medium text-dark-green"
+            aria-live="polite"
+          ></span>
+        </div>
+        <p class="mt-1 text-sm leading-relaxed text-muted">
+          We use Google Analytics to understand how visitors use this site and which enquiries convert. We never send your name, email address, or enquiry messages. Read our{' '}
+          <a
+            href="/privacy/"
+            class="font-medium text-dark-green underline decoration-dark-green/40 underline-offset-4 hover:decoration-dark-green"
+          >
+            privacy notice
+          </a>
+          .
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:flex sm:shrink-0 sm:items-center">
+        <button
+          type="button"
+          data-consent-reject
+          aria-label="Reject analytics cookies"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-charcoal bg-white px-6 py-2.5 font-sans text-sm font-medium text-charcoal transition-colors hover:bg-slate-100 sm:min-w-[140px]"
+        >
+          Reject
+        </button>
+        <button
+          type="button"
+          data-consent-accept
+          aria-label="Accept analytics cookies"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-dark-green bg-dark-green px-6 py-2.5 font-sans text-sm font-medium text-white transition-colors hover:bg-dark-green-hover sm:min-w-[140px]"
+        >
+          Accept
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script>
+  const banner = document.getElementById('sney-consent-banner');
+  const MEASUREMENT_ID = banner?.getAttribute('data-measurement-id') || 'G-Z8Y7SYKH22';
+  const STORAGE_KEY = 'sney_analytics_consent_v1';
+  const DISABLE_FLAG = `ga-disable-${MEASUREMENT_ID}` as const;
+
+  type ConsentChoice = 'granted' | 'denied';
+
+  const PII_KEY_PATTERN = /(email|name|message|details|phone|address|business)/i;
+
+  function readConsent(): ConsentChoice | null {
+    try {
+      const value = window.localStorage.getItem(STORAGE_KEY);
+      if (value === 'granted' || value === 'denied') return value;
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeConsent(choice: ConsentChoice): void {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, choice);
+    } catch {
+      // Ignore storage errors (e.g. restricted private browsing)
+    }
+  }
+
+  let sessionConsent: ConsentChoice | null = readConsent();
+
+  function clearGaCookies(): void {
+    const cookieNames = document.cookie
+      .split(';')
+      .map((part) => part.trim().split('=')[0])
+      .filter((name) => name === '_ga' || name.startsWith('_ga_'));
+
+    if (cookieNames.length === 0) return;
+
+    const hostname = window.location.hostname;
+    const parts = hostname.split('.');
+    const domains: string[] = ['', hostname, `.${hostname}`];
+
+    if (parts.length >= 2) {
+      const rootDomain = parts.slice(-2).join('.');
+      domains.push(rootDomain, `.${rootDomain}`);
+    }
+
+    const expiry = 'Thu, 01 Jan 1970 00:00:00 GMT';
+    cookieNames.forEach((name) => {
+      domains.forEach((domain) => {
+        const domainAttr = domain ? `; domain=${domain}` : '';
+        document.cookie = `${name}=; expires=${expiry}; path=/${domainAttr}; SameSite=Lax`;
+      });
+    });
+  }
+
+  function ensureGtagStub(): void {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function gtag() {
+        // eslint-disable-next-line prefer-rest-params
+        window.dataLayer!.push(arguments);
+      };
+    }
+  }
+
+  function activateAnalytics(): void {
+    window[DISABLE_FLAG] = false;
+    ensureGtagStub();
+
+    if (!window.__sneyGaConsentDefaulted) {
+      window.__sneyGaConsentDefaulted = true;
+      window.gtag!('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+    }
+
+    window.gtag!('consent', 'update', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+    });
+
+    // Guard against duplicate script injection
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      `script[data-sney-ga="${MEASUREMENT_ID}"]`
+    );
+    if (!window.__sneyGaScriptLoaded && !existingScript) {
+      window.__sneyGaScriptLoaded = true;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(MEASUREMENT_ID)}`;
+      script.dataset.sneyGa = MEASUREMENT_ID;
+      document.head.appendChild(script);
+    }
+
+    // Guard against duplicate page_view configuration per page load
+    if (!window.__sneyGaConfigured) {
+      window.__sneyGaConfigured = true;
+      window.gtag!('js', new Date());
+      window.gtag!('config', MEASUREMENT_ID, {
+        send_page_view: true,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+      });
+    }
+  }
+
+  function deactivateAnalytics(): void {
+    window[DISABLE_FLAG] = true;
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+    }
+    clearGaCookies();
+  }
+
+  function isAnalyticsActive(): boolean {
+    return (
+      sessionConsent === 'granted' &&
+      window[DISABLE_FLAG] !== true &&
+      typeof window.gtag === 'function'
+    );
+  }
+
+  window.sneyTrack = function sneyTrack(eventName, params = {}) {
+    if (!isAnalyticsActive()) return;
+
+    const safeParams: Record<string, string | number | boolean> = {};
+    Object.entries(params).forEach(([key, value]) => {
+      if (PII_KEY_PATTERN.test(key)) return;
+      if (typeof value === 'string' && value.includes('@')) return;
+      safeParams[key] = value;
+    });
+
+    window.gtag!('event', eventName, safeParams);
+  };
+
+  function getElementLocation(el: Element): string {
+    if (el.closest('header')) return 'header';
+    if (el.closest('footer')) return 'footer';
+    if (el.closest('form[data-enquiry-form]')) return 'enquiry_form';
+    const section = el.closest('section');
+    if (section?.id) return section.id;
+    if (el.closest('main')) return 'main_content';
+    return 'page';
+  }
+
+  function updateStatusText(): void {
+    const statusEl = banner?.querySelector<HTMLElement>('[data-consent-status]');
+    if (!statusEl) return;
+
+    if (sessionConsent === 'granted') {
+      statusEl.textContent = 'Currently accepted';
+      statusEl.classList.remove('hidden', 'text-muted');
+      statusEl.classList.add('text-dark-green');
+    } else if (sessionConsent === 'denied') {
+      statusEl.textContent = 'Currently rejected';
+      statusEl.classList.remove('hidden', 'text-dark-green');
+      statusEl.classList.add('text-muted');
+    } else {
+      statusEl.textContent = '';
+      statusEl.classList.add('hidden');
+    }
+  }
+
+  function showBanner(focusControl = false): void {
+    if (!banner) return;
+    updateStatusText();
+    banner.classList.remove('hidden');
+    if (focusControl) {
+      const target =
+        banner.querySelector<HTMLButtonElement>('[data-consent-reject]') ??
+        banner.querySelector<HTMLButtonElement>('[data-consent-accept]');
+      target?.focus();
+    }
+  }
+
+  function hideBanner(): void {
+    banner?.classList.add('hidden');
+  }
+
+  function applyChoice(choice: ConsentChoice): void {
+    sessionConsent = choice;
+    writeConsent(choice);
+    if (choice === 'granted') {
+      activateAnalytics();
+    } else {
+      deactivateAnalytics();
+    }
+    updateStatusText();
+    hideBanner();
+  }
+
+  window.sneyOpenConsentBanner = () => showBanner(true);
+
+  if (!window.__sneyGaEventsBound) {
+    window.__sneyGaEventsBound = true;
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      // Reopen analytics preferences banner
+      const reopenTrigger = target.closest('[data-open-consent]');
+      if (reopenTrigger) {
+        event.preventDefault();
+        showBanner(true);
+        return;
+      }
+
+      // Consent actions
+      if (target.closest('[data-consent-accept]')) {
+        applyChoice('granted');
+        return;
+      }
+      if (target.closest('[data-consent-reject]')) {
+        applyChoice('denied');
+        return;
+      }
+
+      // Track clicks only when consent is granted
+      const link = target.closest('a');
+      if (!link || !isAnalyticsActive()) return;
+
+      const rawHref = link.getAttribute('href') || '';
+      const location = getElementLocation(link);
+      const pagePath = window.location.pathname;
+
+      // Email link clicks (never send the email address itself)
+      if (rawHref.toLowerCase().startsWith('mailto:')) {
+        window.sneyTrack?.('email_click', {
+          method: 'email',
+          link_location: location,
+          page_path: pagePath,
+        });
+        return;
+      }
+
+      // Project enquiry CTA clicks (exclude plain "Contact" navigation links)
+      const label = (link.textContent || '').replace(/\s+/g, ' ').trim();
+      const isExplicitCta = link.hasAttribute('data-track-cta');
+      const isHeroAnchor = rawHref === '#contact';
+      const isContactCta =
+        rawHref.startsWith('/contact') && label.toLowerCase() !== 'contact';
+
+      if (isExplicitCta || isHeroAnchor || isContactCta) {
+        let targetService = '';
+        try {
+          const parsedUrl = new URL(rawHref, window.location.origin);
+          targetService = parsedUrl.searchParams.get('service') || '';
+        } catch {
+          targetService = '';
+        }
+
+        const eventParams: Record<string, string> = {
+          cta_label: label.slice(0, 80) || 'Start a project',
+          cta_location: location,
+          page_path: pagePath,
+        };
+        if (targetService) {
+          eventParams.target_service = targetService;
+        }
+
+        window.sneyTrack?.('enquiry_cta_click', eventParams);
+      }
+    });
+
+    // Escape closes the reopened banner only if the user already made a choice
+    document.addEventListener('keydown', (event) => {
+      if (
+        event.key === 'Escape' &&
+        banner &&
+        !banner.classList.contains('hidden') &&
+        sessionConsent !== null
+      ) {
+        hideBanner();
+      }
+    });
+  }
+
+  // Initial state on page load: never load GA4 before explicit consent
+  if (sessionConsent === 'granted') {
+    activateAnalytics();
+  } else {
+    window[DISABLE_FLAG] = true;
+    clearGaCookies();
+    if (sessionConsent === null) {
+      showBanner(false);
+    }
+  }
+</script>

@@ -79,10 +79,17 @@ import ArrowButton from './ArrowButton.astro';
                 {SITE.email}
               </a>
             </p>
-            <p class="pt-1">
+            <p class="pt-1 flex flex-col gap-1.5">
               <a href="/privacy/" class="text-charcoal transition-colors hover:text-dark-green">
                 Privacy notice
               </a>
+              <button
+                type="button"
+                data-open-consent
+                class="w-fit cursor-pointer text-left text-sm text-charcoal underline decoration-slate-300 underline-offset-4 transition-colors hover:text-dark-green hover:decoration-dark-green"
+              >
+                Analytics preferences
+              </button>
             </p>
           </div>
         </div>

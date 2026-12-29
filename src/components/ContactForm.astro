@@ -334,6 +334,11 @@ const selectClasses = isDark
         }
 
         form.reset();
+        window.sneyTrack?.('generate_lead', {
+          form_id: form.id || 'project-enquiry-form',
+          form_location: window.location.pathname,
+          service_selected: service,
+        });
         if (statusBox) {
           showStatus(
             statusBox,

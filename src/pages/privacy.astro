@@ -77,14 +77,52 @@ import { SITE } from '../data/site';
         </div>
 
         <div class="py-8">
-          <h2 class="font-display text-2xl font-light text-charcoal">5. Data retention</h2>
+          <h2 class="font-display text-2xl font-light text-charcoal">5. Analytics and consent</h2>
+          <p class="mt-3">
+            With your explicit consent, we use Google Analytics 4 (Measurement ID{' '}
+            <code>{SITE.gaMeasurementId}</code>) to understand which pages are visited and which
+            actions lead to project enquiries. Analytics tracking does not activate until you choose
+            &ldquo;Accept&rdquo; in our consent banner.
+          </p>
+          <p class="mt-3">
+            When enabled, Google Analytics records page views and anonymous interaction events such
+            as confirmed enquiry submissions (without form contents), email link clicks, enquiry
+            call-to-action clicks, and testimonial video plays. We never send visitors&rsquo; names,
+            email addresses, phone numbers, or enquiry messages to Google Analytics, and we disable
+            Google advertising signals and ad personalisation.
+          </p>
+          <p class="mt-3">
+            Learn more about how Google processes analytics data in{' '}
+            <a
+              href="https://policies.google.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-medium text-dark-green underline underline-offset-4"
+            >
+              Google&rsquo;s Privacy Policy
+            </a>
+            . You can accept, reject, or change your analytics preference at any time:
+          </p>
+          <div class="mt-5">
+            <button
+              type="button"
+              data-open-consent
+              class="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full border border-charcoal bg-white px-6 py-2.5 font-sans text-sm font-medium text-charcoal transition-colors hover:bg-slate-100"
+            >
+              Change analytics preferences
+            </button>
+          </div>
+        </div>
+
+        <div class="py-8">
+          <h2 class="font-display text-2xl font-light text-charcoal">6. Data retention</h2>
           <p class="mt-3">
             We keep enquiry messages only for as long as reasonably necessary to respond to your request, manage an active client relationship, or satisfy legal and accounting obligations.
           </p>
         </div>
 
         <div class="pt-8">
-          <h2 class="font-display text-2xl font-light text-charcoal">6. Your rights</h2>
+          <h2 class="font-display text-2xl font-light text-charcoal">7. Your rights</h2>
           <p class="mt-3">
             You may contact us at any time at{' '}
             <a
