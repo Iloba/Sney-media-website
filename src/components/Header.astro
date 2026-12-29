@@ -1,0 +1,218 @@
+---
+import { NAV_LINKS, SITE } from '../data/site';
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(href);
+}
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 border-b border-transparent bg-white/95 backdrop-blur-sm transition-all duration-300"
+>
+  <div
+    id="site-header-inner"
+    class="site-container flex items-center justify-between gap-6 py-4 transition-all duration-300 md:py-6"
+  >
+    <a
+      href="/"
+      class="inline-flex items-center py-0.5 focus-visible:outline-dark-green"
+      aria-label={`${SITE.name} — Home`}
+    >
+      <img
+        src="/images/Sney_Media_Web_Logo.png"
+        alt="Sney Media Limited"
+        width="186"
+        height="129"
+        class="h-9 w-auto object-contain sm:h-10"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </a>
+
+    <!-- Desktop navigation: clean minimal editorial spacing + tactile pill CTA -->
+    <nav class="hidden items-center gap-10 md:flex" aria-label="Primary navigation">
+      <ul class="flex items-center gap-8">
+        {
+          NAV_LINKS.map((link) => {
+            const active = isActive(link.href);
+            return (
+              <li>
+                <a
+                  href={link.href}
+                  aria-current={active ? 'page' : undefined}
+                  class:list={[
+                    'sm-nav-link text-[15px] font-medium transition-colors',
+                    active ? 'text-dark-green' : 'text-charcoal hover:text-dark-green',
+                  ]}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <a
+        href="/contact/"
+        class="group sm-pill-arrow border border-charcoal/25 bg-white px-5 py-2.5 text-[15px] font-medium text-charcoal hover:border-dark-green"
+      >
+        <span class="sm-pill-arrow__fill bg-dark-green"></span>
+        <span class="relative z-10 inline-flex items-center gap-2.5 transition-colors group-hover:text-white">
+          <span>Start a project</span>
+          <svg
+            class="sm-pill-arrow__svg h-3 w-5 fill-current"
+            viewBox="0 0 30 15"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M29.565 7.029l-7.026 7.027-.79-.798 5.621-5.626H0V6.477h27.372l-5.63-5.63.79-.806 7.033 7.029z"
+            ></path>
+          </svg>
+        </span>
+      </a>
+    </nav>
+
+    <!-- Mobile menu trigger -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex h-11 w-11 items-center justify-center border border-slate-300 text-charcoal transition-colors hover:border-charcoal md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open navigation menu"
+    >
+      <svg
+        data-icon-open
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="square"
+        aria-hidden="true"
+      >
+        <line x1="3" y1="8" x2="21" y2="8" />
+        <line x1="3" y1="16" x2="21" y2="16" />
+      </svg>
+      <svg
+        data-icon-close
+        class="hidden h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.75"
+        stroke-linecap="square"
+        aria-hidden="true"
+      >
+        <line x1="6" y1="6" x2="18" y2="18" />
+        <line x1="18" y1="6" x2="6" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile editorial drawer -->
+  <nav
+    id="mobile-menu"
+    class="hidden border-t border-slate-200 bg-white md:hidden"
+    aria-label="Mobile navigation"
+  >
+    <div class="site-container flex flex-col py-6">
+      {
+        NAV_LINKS.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <a
+              href={link.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'border-b border-slate-100 py-4 font-sans text-2xl font-normal tracking-[-0.01em] transition-colors',
+                active ? 'text-dark-green' : 'text-charcoal hover:text-dark-green',
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })
+      }
+      <div class="pt-6">
+        <a
+          href="/contact/"
+          class="flex w-full items-center justify-center rounded-full bg-dark-green px-6 py-3.5 font-sans text-base font-medium text-white transition-colors hover:bg-dark-green-hover"
+        >
+          Start a project
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const headerInner = document.getElementById('site-header-inner');
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const openIcon = toggleBtn?.querySelector('[data-icon-open]');
+  const closeIcon = toggleBtn?.querySelector('[data-icon-close]');
+
+  function setMenuOpen(open: boolean) {
+    if (!toggleBtn || !mobileMenu) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    mobileMenu.classList.toggle('hidden', !open);
+    openIcon?.classList.toggle('hidden', open);
+    closeIcon?.classList.toggle('hidden', !open);
+  }
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggleBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      toggleBtn.focus();
+    }
+  });
+
+  mobileMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  // Smart scroll-aware compact header (inspired by thisisdigital.co.uk)
+  let lastY = window.scrollY;
+  window.addEventListener(
+    'scroll',
+    () => {
+      const y = window.scrollY;
+      const isMenuOpen = toggleBtn?.getAttribute('aria-expanded') === 'true';
+      if (header && headerInner) {
+        if (y > 24) {
+          header.classList.add('border-slate-200/90');
+          header.classList.remove('border-transparent');
+          headerInner.classList.remove('md:py-6');
+          headerInner.classList.add('md:py-3.5');
+        } else {
+          header.classList.remove('border-slate-200/90');
+          header.classList.add('border-transparent');
+          headerInner.classList.add('md:py-6');
+          headerInner.classList.remove('md:py-3.5');
+        }
+
+        if (!isMenuOpen && y > window.innerHeight * 0.65 && y > lastY + 6) {
+          header.classList.add('lg:-translate-y-full');
+        } else if (y < lastY - 4 || y < 120) {
+          header.classList.remove('lg:-translate-y-full');
+        }
+      }
+      lastY = y;
+    },
+    { passive: true }
+  );
+</script>

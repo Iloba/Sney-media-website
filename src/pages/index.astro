@@ -1,0 +1,634 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArrowButton from '../components/ArrowButton.astro';
+import VideoTestimonial from '../components/VideoTestimonial.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { CHEF_MAURO_TESTIMONIAL, JULIS_WAY_TESTIMONIAL, PROCESS_STEPS, SERVICES, SITE } from '../data/site';
+
+const SERVICE_SHORT_CTA: Record<string, string> = {
+  'website-design-development': 'Start a website',
+  'social-media-management': 'Grow your social',
+  'ecommerce-website-support': 'Support your store',
+};
+---
+
+<BaseLayout
+  title="Sney Media Ltd — Websites, Social Media & E-commerce Support"
+  description="Websites, social media management, and e-commerce support that help growing businesses reach more people and turn attention into action."
+>
+  <!-- 1. Editorial Hero — Open white canvas, commanding scale, bespoke commercial proof panel -->
+  <section class="bg-white pb-20 pt-10 md:pb-28 md:pt-16 lg:pb-32 lg:pt-20">
+    <div class="site-container">
+      <div class="max-w-5xl">
+        <h1
+          class="font-display text-[2.55rem] font-medium leading-[1.06] tracking-[-0.025em] text-charcoal sm:text-[3.85rem] lg:text-[5.1rem]"
+        >
+          Digital work that <span class="sm-underline">moves</span> your business forward.
+        </h1>
+      </div>
+
+      <!-- Asymmetric editorial split below headline -->
+      <div class="mt-10 grid grid-cols-1 items-start gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-10">
+        <!-- Left narrative + CTAs -->
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="max-w-lg text-lg leading-relaxed text-muted sm:text-[1.2rem]">
+            Websites, social media and content that help growing businesses reach more people and turn attention into action.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-5 sm:gap-7">
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center rounded-full bg-dark-green px-7 py-3.5 font-sans text-base font-medium text-white transition-colors hover:bg-dark-green-hover"
+            >
+              Start a project
+            </a>
+            <ArrowButton href="/work/" label="See our work" surface="light" />
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 gap-6 border-t border-slate-200 pt-6 text-sm sm:grid-cols-2">
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
+                Based in
+              </p>
+              <p class="mt-1 font-medium text-charcoal">Nigeria &middot; Remote worldwide</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
+                Focus
+              </p>
+              <p class="mt-1 font-medium text-charcoal">Growing, vegan &amp; ethical brands</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right bespoke architectural client index (clean, high-contrast, zero repeated selfies) -->
+        <div class="lg:col-span-6">
+          <div class="sm-editorial-grid border-t-2 border-brand-green bg-charcoal p-6 text-white sm:p-8">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4 text-[11px] font-medium uppercase tracking-[0.16em] text-slate-300">
+              <span>Recent client outcomes</span>
+              <span class="inline-flex items-center gap-1.5 text-emerald-400">
+                <span class="h-1.5 w-1.5 rounded-full bg-brand-green" aria-hidden="true"></span>
+                Verified work
+              </span>
+            </div>
+
+            <div class="divide-y divide-white/15">
+              <!-- Row 1: Vegan Yes -->
+              <a
+                href="/work/vegan-yes/"
+                class="group grid grid-cols-12 items-baseline gap-4 py-6 transition-colors hover:text-emerald-300"
+              >
+                <div class="col-span-12 sm:col-span-7">
+                  <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-emerald-400">
+                    01 &middot; London, UK &middot; Social media
+                  </p>
+                  <p class="mt-1.5 font-display text-2xl font-light text-white group-hover:text-emerald-300">
+                    Vegan Yes
+                  </p>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-400">
+                    TikTok &amp; Instagram management &middot;{' '}
+                    <span class="whitespace-nowrap">Jul 2025 &ndash; May 2026</span>
+                  </p>
+                </div>
+                <div class="col-span-12 sm:col-span-5 sm:text-right">
+                  <p class="font-display text-2xl font-light text-white">114 &rarr; 1,500+</p>
+                  <p class="mt-0.5 text-xs text-slate-300">followers &amp; 50+ walk-ins</p>
+                </div>
+              </a>
+
+              <!-- Row 2: Juli's Way -->
+              <a
+                href="/work/julis-way/"
+                class="group grid grid-cols-12 items-baseline gap-4 py-6 transition-colors hover:text-emerald-300"
+              >
+                <div class="col-span-12 sm:col-span-7">
+                  <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate-300">
+                    02 &middot; United States &middot; E-commerce
+                  </p>
+                  <p class="mt-1.5 font-display text-2xl font-light text-white group-hover:text-emerald-300">
+                    Juli&rsquo;s Way
+                  </p>
+                  <p class="mt-1 text-xs leading-relaxed text-slate-400">
+                    Storefront build &amp; ongoing maintenance
+                  </p>
+                </div>
+                <div class="col-span-12 sm:col-span-5 sm:text-right">
+                  <span class="inline-flex items-center gap-2 font-sans text-sm font-medium text-emerald-300">
+                    <span>Case study</span>
+                    <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-white/15 pt-4 text-[11px] text-slate-400">
+              <span>Founder-reported figures &middot; No fabricated metrics</span>
+              <span class="h-1.5 w-1.5 rounded-full bg-accent-red" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Full-Bleed Deep Charcoal Manifesto Band -->
+  <section
+    data-dark-surface
+    aria-labelledby="manifesto-heading"
+    class="bg-charcoal py-20 text-white md:py-32 lg:py-36"
+  >
+    <div class="site-container">
+      <div class="mx-auto max-w-4xl text-center" data-reveal>
+        <p class="inline-flex items-center justify-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-slate-300">
+          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-brand-green" aria-hidden="true"></span>
+          <span>A founder-led digital agency serving international clients</span>
+        </p>
+
+        <h2
+          id="manifesto-heading"
+          class="mt-7 font-display text-[1.85rem] font-light leading-[1.22] tracking-[-0.02em] text-white sm:text-4xl lg:text-[3.2rem]"
+        >
+          We combine hands-on web development with consistent social media growth &mdash; built for{' '}
+          <span class="sm-underline">growing</span> businesses that want real customers, not agency noise.
+        </h2>
+
+        <p class="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          Based in Nigeria and collaborating remotely across the UK, US, and beyond &mdash; with particular care for vegan, ethical, and purpose-driven brands alongside ambitious businesses in any sector.
+        </p>
+
+        <div class="mt-10 flex justify-center">
+          <ArrowButton href="/about/" label="About Sney Media" surface="dark" size="lg" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Featured Commercial Proof Strip — Architectural hairline split -->
+  <section
+    aria-labelledby="proof-heading"
+    class="border-b border-emerald-900/10 bg-pale-green py-16 md:py-24"
+  >
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end" data-reveal>
+        <div class="lg:col-span-5">
+          <p class="text-xs font-medium uppercase tracking-[0.16em] text-dark-green">
+            Real work. Real results.
+          </p>
+          <h2
+            id="proof-heading"
+            class="mt-3 font-display text-3xl font-light leading-[1.15] text-charcoal sm:text-4xl"
+          >
+            Vegan Yes &mdash; London, UK
+          </h2>
+          <p class="mt-4 max-w-md text-base leading-relaxed text-muted">
+            Eight-plus months of hands-on TikTok and Instagram strategy, short-form editing, and consistent publishing for an independent London vegan restaurant.
+          </p>
+          <div class="mt-7">
+            <ArrowButton href="/work/vegan-yes/" label="Read the case study" surface="light" />
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 lg:border-l lg:border-emerald-950/15 lg:pl-12">
+          <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
+            <div class="border-t border-emerald-950/15 pt-6 sm:border-t-0 sm:pt-0">
+              <p class="whitespace-nowrap font-display text-3xl font-light tracking-[-0.025em] text-charcoal sm:text-[2.65rem]">
+                114 &rarr; 1,500+
+              </p>
+              <p class="mt-3 text-sm font-medium text-charcoal">TikTok followers</p>
+              <p class="mt-1 text-xs text-muted">July 2025 &ndash; May 2026</p>
+            </div>
+
+            <div class="border-t border-emerald-950/15 pt-6 sm:border-t-0 sm:pt-0">
+              <p class="font-display text-3xl font-light tracking-[-0.025em] text-charcoal sm:text-[2.65rem]">
+                50+
+              </p>
+              <p class="mt-3 text-sm font-medium text-charcoal">
+                Walk-in customers reported from social outreach
+              </p>
+              <p class="mt-1 text-xs text-muted">July 2025 &ndash; May 2026</p>
+            </div>
+          </div>
+
+          <p class="mt-8 border-t border-emerald-950/15 pt-5 text-xs leading-relaxed text-muted">
+            Founder-reported results covering Timothy Iloba&rsquo;s management period (July 2025&ndash;May 2026). Supporting screenshots will be published once approved. Every business&rsquo;s results depend on its offer, market, and consistency.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Selected Work — Large, Immersive, Asymmetric Outcome-Led Showcase -->
+  <section aria-labelledby="work-heading" class="bg-white py-20 md:py-28 lg:py-36">
+    <div class="site-container">
+      <div
+        class="flex flex-col justify-between gap-6 border-b border-slate-200 pb-10 md:flex-row md:items-end"
+        data-reveal
+      >
+        <div class="max-w-2xl">
+          <p class="text-xs font-medium uppercase tracking-[0.16em] text-dark-green">
+            Selected work
+          </p>
+          <h2
+            id="work-heading"
+            class="mt-3 font-display text-3xl font-light leading-[1.14] text-charcoal sm:text-5xl"
+          >
+            Commercial outcomes, not just surface aesthetics.
+          </h2>
+        </div>
+        <ArrowButton href="/work/" label="View all work" surface="light" />
+      </div>
+
+      <!-- Asymmetric 7/5 staggered showcase — zero text covering faces, high-contrast editorial plates -->
+      <div class="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-10">
+        <!-- Project 1: Vegan Yes (Deep forest editorial result poster) -->
+        <article class="group lg:col-span-7" data-reveal>
+          <a
+            href="/work/vegan-yes/"
+            class="sm-editorial-grid relative flex min-h-[460px] flex-col justify-between bg-forest p-7 text-white transition-colors duration-300 hover:bg-forest-hover sm:min-h-[540px] sm:p-10 lg:p-12"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-5">
+              <span class="text-xs font-medium uppercase tracking-[0.14em] text-emerald-300">
+                01 &middot; Vegan Yes &middot; London, UK
+              </span>
+              <span class="text-xs font-medium uppercase tracking-[0.14em] text-slate-300">
+                Jul 2025 &ndash; May 2026
+              </span>
+            </div>
+
+            <div class="my-10">
+              <div class="grid grid-cols-1 gap-6 border-b border-white/15 pb-8 sm:grid-cols-12 sm:gap-8">
+                <div class="sm:col-span-7">
+                  <p class="whitespace-nowrap font-display text-3xl font-light tracking-[-0.02em] text-white sm:text-4xl xl:text-[2.7rem]">
+                    114 &rarr; 1,500+
+                  </p>
+                  <p class="mt-2 text-xs uppercase tracking-[0.12em] text-emerald-300">
+                    TikTok followers
+                  </p>
+                </div>
+                <div class="sm:col-span-5">
+                  <p class="font-display text-3xl font-light tracking-[-0.02em] text-white sm:text-4xl xl:text-[2.7rem]">
+                    50+
+                  </p>
+                  <p class="mt-2 text-xs uppercase tracking-[0.12em] text-emerald-300">
+                    Walk-in customers
+                  </p>
+                </div>
+              </div>
+
+              <p class="mt-7 text-xs font-medium uppercase tracking-[0.14em] text-slate-300">
+                Social media management &middot; Content strategy &amp; creation
+              </p>
+              <h3 class="mt-3 max-w-xl font-display text-2xl font-light leading-[1.18] text-white sm:text-3xl lg:text-[2.2rem]">
+                Turning organic TikTok &amp; Instagram storytelling into London foot traffic.
+              </h3>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="inline-flex items-center font-sans text-base font-medium text-white">
+                <span>View case study</span>
+                <span
+                  class="sm-pill-arrow ml-3 border border-white/40 px-3.5 py-1.5 group-hover:border-brand-green"
+                  aria-hidden="true"
+                >
+                  <span class="sm-pill-arrow__fill bg-dark-green"></span>
+                  <svg
+                    class="sm-pill-arrow__svg h-3.5 w-6 fill-current text-white"
+                    viewBox="0 0 30 15"
+                    fill="none"
+                  >
+                    <path
+                      d="M29.565 7.029l-7.026 7.027-.79-.798 5.621-5.626H0V6.477h27.372l-5.63-5.63.79-.806 7.033 7.029z"
+                    ></path>
+                  </svg>
+                </span>
+              </div>
+              <span class="text-xs text-slate-300">Includes Chef Mauro video</span>
+            </div>
+          </a>
+        </article>
+
+        <!-- Project 2: Juli's Way (Offset downward for editorial asymmetry) -->
+        <article class="group lg:col-span-5 lg:mt-20" data-reveal data-delay="1">
+          <a
+            href="/work/julis-way/"
+            class="sm-editorial-grid relative flex min-h-[440px] flex-col justify-between bg-charcoal p-7 text-white transition-colors duration-300 hover:bg-ink-soft sm:min-h-[500px] sm:p-10"
+          >
+            <div class="flex items-center justify-between border-b border-white/15 pb-5">
+              <span class="text-xs font-medium uppercase tracking-[0.14em] text-slate-300">
+                02 &middot; Juli&rsquo;s Way &middot; United States
+              </span>
+              <span class="h-2 w-2 rounded-full bg-accent-red" aria-hidden="true"></span>
+            </div>
+
+            <div class="my-10">
+              <p class="text-xs font-medium uppercase tracking-[0.14em] text-emerald-400">
+                E-commerce website build &amp; maintenance
+              </p>
+              <h3 class="mt-3 font-display text-2xl font-light leading-[1.18] text-white sm:text-3xl">
+                End-to-End E-commerce Storefront Build &amp; Ongoing Technical Care
+              </h3>
+              <p class="mt-4 text-sm leading-relaxed text-slate-300">
+                Built and maintained a US online retail storefront with dependable product updates, store upkeep, and direct remote support across time zones.
+              </p>
+            </div>
+
+            <div>
+              <p class="mb-5 border-t border-white/15 pt-4 text-[11px] text-slate-400">
+                Authorised storefront screenshots pending client publication approval.
+              </p>
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="inline-flex items-center font-sans text-base font-medium text-white">
+                  <span>View case study</span>
+                  <span
+                    class="sm-pill-arrow ml-3 border border-white/40 px-3.5 py-1.5 group-hover:border-dark-green"
+                    aria-hidden="true"
+                  >
+                    <span class="sm-pill-arrow__fill bg-dark-green"></span>
+                    <svg
+                      class="sm-pill-arrow__svg h-3.5 w-6 fill-current text-white"
+                      viewBox="0 0 30 15"
+                      fill="none"
+                    >
+                      <path
+                        d="M29.565 7.029l-7.026 7.027-.79-.798 5.621-5.626H0V6.477h27.372l-5.63-5.63.79-.806 7.033 7.029z"
+                      ></path>
+                    </svg>
+                  </span>
+                </div>
+                <span class="text-xs text-slate-300">Includes client video</span>
+              </div>
+            </div>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Services — Full-Width Editorial Rows -->
+  <section
+    aria-labelledby="services-heading"
+    class="border-y border-slate-200 bg-off-white py-20 md:py-28 lg:py-32"
+  >
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-6 pb-12 lg:grid-cols-12 lg:items-end" data-reveal>
+        <div class="lg:col-span-7">
+          <p class="text-xs font-medium uppercase tracking-[0.16em] text-dark-green">Services</p>
+          <h2
+            id="services-heading"
+            class="mt-3 font-display text-3xl font-light leading-[1.14] text-charcoal sm:text-5xl"
+          >
+            Three focused capabilities, delivered directly.
+          </h2>
+        </div>
+        <div class="lg:col-span-5 lg:text-right">
+          <ArrowButton href="/services/" label="Explore full service scope" surface="light" />
+        </div>
+      </div>
+
+      <div class="border-t border-slate-300">
+        {
+          SERVICES.map((service, index) => (
+            <article
+              data-reveal
+              data-delay={String((index % 3) + 1)}
+              class="group grid grid-cols-1 gap-6 border-b border-slate-300 py-10 transition-colors hover:bg-white md:px-6 lg:grid-cols-12 lg:items-start lg:gap-8 lg:py-12"
+            >
+              <div class="flex items-baseline gap-5 lg:col-span-4">
+                <span class="font-sans text-sm font-medium text-dark-green">
+                  {service.number}
+                </span>
+                <h3 class="font-display text-2xl font-light leading-[1.2] text-charcoal transition-colors group-hover:text-dark-green sm:text-[1.8rem]">
+                  {service.title}
+                </h3>
+              </div>
+
+              <div class="lg:col-span-5">
+                <p class="text-base leading-relaxed text-muted">{service.summary}</p>
+                <ul class="mt-4 space-y-1.5 text-sm text-charcoal">
+                  {service.outcomes.slice(0, 2).map((item) => (
+                    <li class="flex items-start gap-2.5">
+                      <span
+                        class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-green"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="flex lg:col-span-3 lg:justify-end lg:pt-1">
+                <ArrowButton
+                  href={`/contact/?service=${service.slug}`}
+                  label={SERVICE_SHORT_CTA[service.slug] ?? service.ctaLabel}
+                  surface="light"
+                  size="sm"
+                />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. How We Work — Asymmetric Sticky-Left / Flowing-Right Editorial Process -->
+  <section aria-labelledby="process-heading" class="bg-white py-20 md:py-28 lg:py-36">
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5 lg:sticky lg:top-28 lg:self-start" data-reveal>
+          <p class="text-xs font-medium uppercase tracking-[0.16em] text-dark-green">
+            How we work
+          </p>
+          <h2
+            id="process-heading"
+            class="mt-3 font-display text-3xl font-light leading-[1.14] text-charcoal sm:text-4xl lg:text-[2.85rem]"
+          >
+            Built for smooth remote collaboration.
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-muted">
+            We partner remotely with businesses across the UK, US, Nigeria, and beyond &mdash; keeping communication clear, structured, and free of wasted meetings.
+          </p>
+
+          <div class="mt-8 border-l-2 border-brand-green pl-5 text-sm leading-relaxed text-muted">
+            <p class="font-medium text-charcoal">Short-form video workflow</p>
+            <p class="mt-1.5">
+              Clients share simple raw phone clips from their kitchen, shop, or workspace using our prompts. Sney Media handles strategy, editing, captions, publishing, and reporting. We do not offer on-site filming.
+            </p>
+          </div>
+        </div>
+
+        <ol class="border-t border-slate-200 lg:col-span-7">
+          {
+            PROCESS_STEPS.map((item, idx) => (
+              <li
+                data-reveal
+                data-delay={String((idx % 3) + 1)}
+                class="grid grid-cols-1 gap-4 border-b border-slate-200 py-9 sm:grid-cols-12 sm:py-11"
+              >
+                <span class="font-display text-3xl font-light text-dark-green sm:col-span-2 sm:text-4xl">
+                  {item.step}
+                </span>
+                <div class="sm:col-span-10">
+                  <h3 class="font-display text-2xl font-light text-charcoal">{item.title}</h3>
+                  <p class="mt-3 text-base leading-relaxed text-muted">{item.description}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Client Testimonial — Full-Bleed Deep Charcoal Cinema Feature (Unique human focal point) -->
+  <section
+    data-dark-surface
+    aria-labelledby="testimonials-heading"
+    class="bg-charcoal py-20 text-white md:py-28 lg:py-36"
+  >
+    <div class="site-container">
+      <div
+        class="mb-12 flex flex-col justify-between gap-4 border-b border-white/15 pb-8 md:flex-row md:items-end"
+        data-reveal
+      >
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.16em] text-emerald-400">
+            In our clients&rsquo; own words
+          </p>
+          <h2 id="testimonials-heading" class="mt-3 font-display text-3xl font-light sm:text-4xl">
+            Real feedback from real partnerships.
+          </h2>
+        </div>
+        <p class="max-w-sm text-sm text-slate-400">
+          Verified client video reviews from our UK and US partnerships &mdash; click to play with captions and transcripts.
+        </p>
+      </div>
+
+      <div class="space-y-20">
+        <VideoTestimonial testimonial={CHEF_MAURO_TESTIMONIAL} variant="dark" />
+        <div class="border-t border-white/15 pt-20">
+          <VideoTestimonial testimonial={JULIS_WAY_TESTIMONIAL} variant="dark" reverse />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. About — Asymmetric Founder Spread -->
+  <section aria-labelledby="about-heading" class="bg-off-white py-20 md:py-28">
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+        <div class="lg:col-span-7" data-reveal>
+          <p class="text-xs font-medium uppercase tracking-[0.16em] text-dark-green">
+            About Sney Media
+          </p>
+          <h2
+            id="about-heading"
+            class="mt-3 font-display text-3xl font-light leading-[1.15] text-charcoal sm:text-4xl"
+          >
+            Founder-led craft, international standards.
+          </h2>
+          <p class="mt-6 text-lg leading-relaxed text-muted">
+            {SITE.name} ({SITE.rcNumber}) is led by founder{' '}
+            <strong class="font-medium text-charcoal">{SITE.founder}</strong>, uniting web development and social media marketing so growing businesses get coherent execution from someone directly accountable for results.
+          </p>
+          <p class="mt-4 text-base leading-relaxed text-muted">
+            We care deeply about doing honest, effective work &mdash; whether supporting an independent vegan restaurant in London, maintaining a US e-commerce store, or building a clean web presence for a growing brand.
+          </p>
+          <div class="mt-8">
+            <ArrowButton href="/about/" label="Read our story" surface="light" />
+          </div>
+        </div>
+
+        <aside class="border-t border-charcoal lg:col-span-5" data-reveal data-delay="1">
+          <dl class="divide-y divide-slate-200 text-sm">
+            <div class="flex items-baseline justify-between gap-4 py-4">
+              <dt class="text-xs font-medium uppercase tracking-[0.12em] text-muted">Founder</dt>
+              <dd class="font-sans text-base font-medium text-charcoal text-right">
+                {SITE.founder}
+              </dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-4">
+              <dt class="text-xs font-medium uppercase tracking-[0.12em] text-muted">Disciplines</dt>
+              <dd class="font-medium text-charcoal text-right">Web Development &amp; Social Media</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-4">
+              <dt class="text-xs font-medium uppercase tracking-[0.12em] text-muted">Entity</dt>
+              <dd class="font-medium text-charcoal text-right">{SITE.name}</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-4">
+              <dt class="text-xs font-medium uppercase tracking-[0.12em] text-muted">Registration</dt>
+              <dd class="font-medium text-charcoal text-right">
+                {SITE.country} &middot; {SITE.rcNumber}
+              </dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4 py-4">
+              <dt class="text-xs font-medium uppercase tracking-[0.12em] text-muted">Clients</dt>
+              <dd class="font-medium text-charcoal text-right">UK, US, Nigeria &amp; international</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Prominent Dark Charcoal Contact Band -->
+  <section
+    id="contact"
+    data-dark-surface
+    aria-labelledby="contact-heading"
+    class="border-t-2 border-brand-green bg-charcoal py-20 text-white md:py-28 lg:py-32"
+  >
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5" data-reveal>
+          <p class="inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-emerald-400">
+            <span class="h-2 w-2 rounded-full bg-brand-green" aria-hidden="true"></span>
+            Start a project
+          </p>
+          <h2
+            id="contact-heading"
+            class="mt-4 font-display text-4xl font-light leading-[1.1] tracking-[-0.02em] sm:text-5xl"
+          >
+            Let&rsquo;s build something that <span class="sm-underline">works</span>.
+          </h2>
+          <p class="mt-6 text-base leading-relaxed text-slate-300">
+            Tell us about your project. Share what your business does and what you want to improve &mdash; we will respond directly with practical next steps.
+          </p>
+
+          <div class="mt-10 space-y-5 border-t border-white/15 pt-7 text-sm">
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate-400">
+                Direct email
+              </p>
+              <a
+                href={`mailto:${SITE.email}`}
+                class="mt-1 inline-block font-sans text-lg font-medium text-white underline decoration-brand-green underline-offset-4 hover:text-emerald-300"
+              >
+                {SITE.email}
+              </a>
+            </div>
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate-400">
+                Response time
+              </p>
+              <p class="mt-1 text-slate-300">Within two business days &middot; Direct from founder</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7" data-reveal data-delay="1">
+          <div class="border-t border-white/15 pt-8 lg:border-t-0 lg:border-l lg:pl-12 lg:pt-0">
+            <h3 class="font-display text-2xl font-light text-white">Tell us about your project</h3>
+            <p class="mt-1.5 text-sm text-slate-400">
+              Just the essentials needed to understand your enquiry and reply thoughtfully.
+            </p>
+            <div class="mt-8">
+              <ContactForm variant="dark" formId="home-enquiry" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

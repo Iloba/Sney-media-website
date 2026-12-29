@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArrowButton from '../components/ArrowButton.astro';
+import { PROCESS_STEPS, SERVICES } from '../data/site';
+---
+
+<BaseLayout
+  title="Services — Sney Media Ltd"
+  description="Website design and development, social media management, and e-commerce website support from Sney Media Ltd."
+>
+  <!-- Editorial dark header band -->
+  <section data-dark-surface class="bg-charcoal py-20 text-white md:py-28">
+    <div class="site-container">
+      <div class="max-w-4xl" data-reveal>
+        <p class="inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-emerald-400">
+          <span class="h-2 w-2 rounded-full bg-brand-green" aria-hidden="true"></span>
+          Services
+        </p>
+        <h1 class="mt-5 font-display text-4xl font-light leading-[1.08] tracking-[-0.025em] sm:text-5xl lg:text-[4rem]">
+          Practical digital work built to <span class="sm-underline">convert</span> attention into customers.
+        </h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+          We keep our offer deliberately focused on three disciplines where direct, hands-on execution makes a measurable difference: websites and storefronts, social media management, and ongoing e-commerce support.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-width editorial service chapters -->
+  <section class="bg-white py-16 md:py-24">
+    <div class="site-container">
+      <div class="border-t border-slate-300">
+        {
+          SERVICES.map((service, index) => (
+            <article
+              id={service.id}
+              data-reveal
+              class="scroll-mt-28 grid grid-cols-1 gap-10 border-b border-slate-300 py-14 md:py-20 lg:grid-cols-12 lg:gap-12"
+            >
+              <div class="lg:col-span-5">
+                <p class="font-sans text-sm font-medium text-dark-green">{service.number}</p>
+                <h2 class="mt-3 font-display text-3xl font-light leading-[1.16] text-charcoal sm:text-4xl">
+                  {service.title}
+                </h2>
+                <p class="mt-5 text-base leading-relaxed text-muted">{service.summary}</p>
+
+                <div class="mt-6 border-l-2 border-brand-green pl-4 text-sm leading-relaxed text-muted">
+                  <strong class="font-medium text-charcoal">Best suited for:</strong>{' '}
+                  {service.idealFor}
+                </div>
+
+                <div class="mt-8">
+                  <ArrowButton
+                    href={`/contact/?service=${service.slug}`}
+                    label={service.ctaLabel}
+                    surface="light"
+                  />
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 lg:border-l lg:border-slate-200 lg:pl-12">
+                <h3 class="font-sans text-xs font-medium uppercase tracking-[0.16em] text-muted">
+                  What is delivered
+                </h3>
+                <ul class="mt-6 divide-y divide-slate-200 border-y border-slate-200">
+                  {service.outcomes.map((outcome, oIdx) => (
+                    <li class="flex items-start gap-4 py-4 text-base text-charcoal">
+                      <span class="font-sans text-xs font-medium text-dark-green pt-1">
+                        0{oIdx + 1}
+                      </span>
+                      <span>{outcome}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {service.id === 'social-media-management' && (
+                  <div class="mt-8 bg-pale-green p-6 text-sm leading-relaxed text-charcoal">
+                    <p class="font-sans text-base font-medium text-charcoal">
+                      Remote short-form video workflow
+                    </p>
+                    <p class="mt-2 text-muted">
+                      Clients capture quick raw phone clips from their kitchen, shop, or workspace using clear prompts we provide; Sney Media handles strategy, editing, captions, publishing, and reporting. On-site filming is not included.
+                    </p>
+                  </div>
+                )}
+
+                {index === 0 && (
+                  <p class="mt-6 text-xs text-muted">
+                    Every website and e-commerce build is scoped individually around your goals rather than fixed-price packages.
+                  </p>
+                )}
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Asymmetric process section -->
+  <section class="border-t border-slate-200 bg-off-white py-20 md:py-28">
+    <div class="site-container">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-4" data-reveal>
+          <p class="text-xs font-medium uppercase tracking-[0.16em] text-dark-green">Process</p>
+          <h2 class="mt-3 font-display text-3xl font-light leading-[1.16] text-charcoal sm:text-4xl">
+            How every project moves forward.
+          </h2>
+          <p class="mt-4 text-base text-muted">
+            Clear milestones, plain-English updates, and direct founder involvement from day one.
+          </p>
+        </div>
+
+        <ol class="border-t border-slate-300 lg:col-span-8">
+          {
+            PROCESS_STEPS.map((item) => (
+              <li
+                data-reveal
+                class="grid grid-cols-1 gap-4 border-b border-slate-300 py-8 sm:grid-cols-12"
+              >
+                <span class="font-display text-2xl font-light text-dark-green sm:col-span-2">
+                  {item.step}
+                </span>
+                <div class="sm:col-span-10">
+                  <h3 class="font-display text-2xl font-light text-charcoal">{item.title}</h3>
+                  <p class="mt-2.5 text-base leading-relaxed text-muted">{item.description}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark CTA band -->
+  <section data-dark-surface class="border-t-2 border-brand-green bg-charcoal py-20 text-white">
+    <div class="site-container flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+      <div class="max-w-xl">
+        <h2 class="font-display text-3xl font-light sm:text-4xl">
+          Not sure where to start?
+        </h2>
+        <p class="mt-3 text-base text-slate-300">
+          Tell us where your business is today and what you want to achieve. We will recommend an honest, practical next step.
+        </p>
+      </div>
+      <ArrowButton href="/contact/" label="Start a project" surface="dark" size="lg" />
+    </div>
+  </section>
+</BaseLayout>

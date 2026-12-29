@@ -1,0 +1,178 @@
+---
+import { CHEF_MAURO_TESTIMONIAL, type VideoTestimonialData } from '../data/site';
+
+interface Props {
+  testimonial?: VideoTestimonialData;
+  variant?: 'dark' | 'light';
+  reverse?: boolean;
+}
+
+const {
+  testimonial = CHEF_MAURO_TESTIMONIAL,
+  variant = 'dark',
+  reverse = false,
+} = Astro.props;
+
+const isDark = variant === 'dark';
+const t = testimonial;
+const videoLabel = `Video testimonial from ${t.speaker} (${t.business})`;
+---
+
+<div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+  <!-- Sharp-edged editorial portrait video player -->
+  <div class:list={['lg:col-span-4', reverse ? 'lg:order-2' : 'lg:order-1']} data-reveal="scale">
+    <div
+      data-video-player
+      data-video-src={t.videoSrc}
+      data-captions-src={t.captionsSrc}
+      data-video-label={videoLabel}
+      class:list={[
+        'group relative mx-auto aspect-[9/14] max-w-[320px] overflow-hidden bg-black lg:mx-0 lg:max-w-none',
+        isDark ? 'border border-white/15' : 'border border-slate-200',
+      ]}
+    >
+      <img
+        src={t.posterSrc}
+        alt={videoLabel}
+        width={t.posterWidth}
+        height={t.posterHeight}
+        loading="eager"
+        decoding="sync"
+        class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+      />
+      <div
+        data-video-overlay
+        class="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-black/85 via-black/20 to-black/15 p-5"
+      >
+        <div class="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.14em] text-white/90">
+          <span>Client video &middot; {t.durationLabel}</span>
+          <span class="border border-white/40 px-1.5 py-0.5 text-[10px]">CC</span>
+        </div>
+
+        <button
+          type="button"
+          data-play-btn
+          aria-label={`Play ${videoLabel}`}
+          class="mx-auto flex h-18 w-18 items-center justify-center rounded-full border border-white/40 bg-dark-green text-white transition-all duration-300 hover:scale-105 hover:border-white hover:bg-dark-green-hover focus-visible:outline-white"
+        >
+          <svg class="ml-1 h-7 w-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.24-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z"
+            ></path>
+          </svg>
+        </button>
+
+        <div class="border-t border-white/20 pt-3 text-white">
+          <p class="font-display text-lg font-light">{t.speaker}</p>
+          <p class="text-xs text-slate-300">
+            {t.business} &middot; {t.location}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Large editorial pull-quote + transcript -->
+  <div
+    class:list={['lg:col-span-8', reverse ? 'lg:order-1' : 'lg:order-2']}
+    data-reveal
+    data-delay="1"
+  >
+    <div class="flex items-center gap-2.5">
+      <span class="h-2.5 w-2.5 rounded-full bg-brand-green" aria-hidden="true"></span>
+      <p
+        class:list={[
+          'text-xs font-medium uppercase tracking-[0.16em]',
+          isDark ? 'text-slate-300' : 'text-dark-green',
+        ]}
+      >
+        Verified client video testimonial
+      </p>
+    </div>
+
+    <blockquote
+      class:list={[
+        'mt-6 font-display text-2xl font-light leading-[1.26] tracking-[-0.018em] sm:text-3xl lg:text-[2.6rem]',
+        isDark ? 'text-white' : 'text-charcoal',
+      ]}
+    >
+      &ldquo;{t.quote}&rdquo;
+    </blockquote>
+
+    <div
+      class:list={[
+        'mt-8 flex flex-col gap-1 border-t pt-6 sm:flex-row sm:items-baseline sm:justify-between',
+        isDark ? 'border-white/15' : 'border-slate-200',
+      ]}
+    >
+      <p class:list={['font-sans text-base font-medium', isDark ? 'text-white' : 'text-charcoal']}>
+        {t.speaker}, {t.business}
+      </p>
+      <p class:list={['text-sm', isDark ? 'text-slate-400' : 'text-muted']}>
+        {t.location} &middot; {t.context}
+      </p>
+    </div>
+
+    <details
+      class:list={[
+        'mt-7 border-t pt-5',
+        isDark ? 'border-white/15 text-slate-300' : 'border-slate-200 text-muted',
+      ]}
+    >
+      <summary
+        class:list={[
+          'cursor-pointer text-sm font-medium transition-colors',
+          isDark ? 'text-slate-200 hover:text-emerald-300' : 'text-charcoal hover:text-dark-green',
+        ]}
+      >
+        Read full verbatim transcript
+      </summary>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed">
+        &ldquo;{t.transcript}&rdquo;
+      </p>
+    </details>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video-player]').forEach((container) => {
+    if (container.dataset.bound === 'true') return;
+    container.dataset.bound = 'true';
+
+    const playBtn = container.querySelector<HTMLButtonElement>('[data-play-btn]');
+    const videoSrc = container.dataset.videoSrc;
+    const captionsSrc = container.dataset.captionsSrc;
+    const label = container.dataset.videoLabel || 'Client video testimonial';
+
+    playBtn?.addEventListener('click', () => {
+      if (!videoSrc) return;
+      const video = document.createElement('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.className = 'h-full w-full object-cover bg-black';
+      video.setAttribute('aria-label', label);
+
+      const source = document.createElement('source');
+      source.src = videoSrc;
+      source.type = 'video/mp4';
+      video.appendChild(source);
+
+      if (captionsSrc) {
+        const track = document.createElement('track');
+        track.kind = 'captions';
+        track.src = captionsSrc;
+        track.srclang = 'en';
+        track.label = 'English captions';
+        track.default = true;
+        video.appendChild(track);
+      }
+
+      container.innerHTML = '';
+      container.appendChild(video);
+      video.play().catch(() => {
+        // Controls remain visible so user can start playback manually if autoplay is blocked
+      });
+    });
+  });
+</script>

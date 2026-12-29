@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArrowButton from '../components/ArrowButton.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — Sney Media Ltd"
+  description="The page you are looking for could not be found on sneymedia.com."
+  noIndex={true}
+>
+  <section class="bg-white py-24 md:py-32">
+    <div class="site-container">
+      <div class="max-w-xl">
+        <p class="text-xs font-medium uppercase tracking-[0.16em] text-dark-green">404</p>
+        <h1 class="mt-4 font-display text-4xl font-light text-charcoal sm:text-5xl">
+          Page not found.
+        </h1>
+        <p class="mt-4 text-lg text-muted">
+          The page you tried to open may have moved or does not exist.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-6">
+          <ArrowButton href="/" label="Return home" surface="light" />
+          <ArrowButton href="/work/" label="See our work" surface="light" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

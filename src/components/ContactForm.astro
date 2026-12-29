@@ -1,0 +1,347 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  variant?: 'dark' | 'light';
+  formId?: string;
+}
+
+const { variant = 'dark', formId = 'project-enquiry-form' } = Astro.props;
+const isDark = variant === 'dark';
+
+const labelClasses = isDark
+  ? 'block text-xs font-medium uppercase tracking-[0.14em] text-slate-300'
+  : 'block text-xs font-medium uppercase tracking-[0.14em] text-muted';
+
+const inputClasses = isDark
+  ? 'mt-2 block w-full border-b border-white/25 bg-transparent px-0 py-3 text-base text-white placeholder:text-slate-500 transition-colors focus:border-brand-green focus:outline-none'
+  : 'mt-2 block w-full border-b border-slate-300 bg-transparent px-0 py-3 text-base text-charcoal placeholder:text-slate-400 transition-colors focus:border-dark-green focus:outline-none';
+
+const selectClasses = isDark
+  ? 'mt-2 block w-full border-b border-white/25 bg-charcoal px-0 py-3 text-base text-white transition-colors focus:border-brand-green focus:outline-none'
+  : 'mt-2 block w-full border-b border-slate-300 bg-white px-0 py-3 text-base text-charcoal transition-colors focus:border-dark-green focus:outline-none';
+---
+
+<form
+  id={formId}
+  name="project-enquiry"
+  method="POST"
+  action="/contact/?submitted=true"
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  data-enquiry-form
+  novalidate
+  class="space-y-7"
+>
+  <input type="hidden" name="form-name" value="project-enquiry" />
+  <p class="hidden" aria-hidden="true">
+    <label>
+      Do not fill this out if you are human:{' '}
+      <input name="bot-field" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+
+  <div class="grid grid-cols-1 gap-7 sm:grid-cols-2">
+    <div>
+      <label for={`${formId}-name`} class={labelClasses}>
+        Your name <span class={isDark ? 'text-emerald-400' : 'text-dark-green'} aria-hidden="true">*</span>
+      </label>
+      <input
+        id={`${formId}-name`}
+        name="name"
+        type="text"
+        required
+        autocomplete="name"
+        placeholder="Jane Okafor"
+        class={inputClasses}
+      />
+      <p data-error-for="name" class="mt-2 hidden text-sm text-rose-400" role="alert"></p>
+    </div>
+
+    <div>
+      <label for={`${formId}-business`} class={labelClasses}>
+        Business or brand
+      </label>
+      <input
+        id={`${formId}-business`}
+        name="business"
+        type="text"
+        autocomplete="organization"
+        placeholder="Your company or store"
+        class={inputClasses}
+      />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 gap-7 sm:grid-cols-2">
+    <div>
+      <label for={`${formId}-email`} class={labelClasses}>
+        Email address <span class={isDark ? 'text-emerald-400' : 'text-dark-green'} aria-hidden="true">*</span>
+      </label>
+      <input
+        id={`${formId}-email`}
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="you@yourbusiness.com"
+        class={inputClasses}
+      />
+      <p data-error-for="email" class="mt-2 hidden text-sm text-rose-400" role="alert"></p>
+    </div>
+
+    <div>
+      <label for={`${formId}-service`} class={labelClasses}>
+        Service needed <span class={isDark ? 'text-emerald-400' : 'text-dark-green'} aria-hidden="true">*</span>
+      </label>
+      <select id={`${formId}-service`} name="service" required class={selectClasses}>
+        <option value="">Select a service</option>
+        <option value="Website design & development">Website design &amp; development</option>
+        <option value="Social media management">Social media management</option>
+        <option value="E-commerce website support">E-commerce website support</option>
+        <option value="Multiple services / not sure yet">Multiple services / not sure yet</option>
+      </select>
+      <p data-error-for="service" class="mt-2 hidden text-sm text-rose-400" role="alert"></p>
+    </div>
+  </div>
+
+  <div>
+    <label for={`${formId}-details`} class={labelClasses}>
+      Project details <span class={isDark ? 'text-emerald-400' : 'text-dark-green'} aria-hidden="true">*</span>
+    </label>
+    <textarea
+      id={`${formId}-details`}
+      name="details"
+      rows="4"
+      required
+      placeholder="Tell us what your business does, what you need help with, and any target timeline."
+      class={inputClasses}
+    ></textarea>
+    <p data-error-for="details" class="mt-2 hidden text-sm text-rose-400" role="alert"></p>
+  </div>
+
+  <div
+    data-form-status
+    class="hidden border px-4 py-3.5 text-sm leading-relaxed"
+    role="status"
+    aria-live="polite"
+  >
+  </div>
+
+  <div class="flex flex-col gap-5 pt-2 sm:flex-row sm:items-center sm:justify-between">
+    <button
+      type="submit"
+      data-submit-btn
+      class:list={[
+        'group inline-flex items-center justify-center gap-3 rounded-full bg-dark-green px-7 py-3.5 font-sans text-base font-medium text-white transition-colors hover:bg-dark-green-hover disabled:cursor-not-allowed disabled:opacity-60',
+        isDark ? 'border border-emerald-400/35' : '',
+      ]}
+    >
+      <span data-submit-label>Send project enquiry</span>
+      <svg
+        class="h-3.5 w-6 fill-current transition-transform duration-300 group-hover:translate-x-1"
+        viewBox="0 0 30 15"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M29.565 7.029l-7.026 7.027-.79-.798 5.621-5.626H0V6.477h27.372l-5.63-5.63.79-.806 7.033 7.029z"
+        ></path>
+      </svg>
+    </button>
+
+    <p class:list={['text-xs leading-relaxed', isDark ? 'text-slate-400' : 'text-muted']}>
+      Protected by our{' '}
+      <a
+        href="/privacy/"
+        class:list={[
+          'underline underline-offset-4',
+          isDark ? 'text-slate-200 hover:text-white' : 'text-dark-green hover:text-dark-green-hover',
+        ]}
+      >
+        privacy notice
+      </a>
+      . Or email{' '}
+      <a
+        href={`mailto:${SITE.email}`}
+        class:list={[
+          'underline underline-offset-4',
+          isDark ? 'text-slate-200 hover:text-white' : 'text-dark-green hover:text-dark-green-hover',
+        ]}
+      >
+        {SITE.email}
+      </a>
+      .
+    </p>
+  </div>
+</form>
+
+<script>
+  const SERVICE_MAP: Record<string, string> = {
+    'website-design-development': 'Website design & development',
+    'social-media-management': 'Social media management',
+    'ecommerce-website-support': 'E-commerce website support',
+  };
+
+  document.querySelectorAll<HTMLFormElement>('[data-enquiry-form]').forEach((form) => {
+    const statusBox = form.querySelector<HTMLElement>('[data-form-status]');
+    const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]');
+    const serviceSelect = form.querySelector<HTMLSelectElement>('select[name="service"]');
+
+    const params = new URLSearchParams(window.location.search);
+    const preselected = params.get('service');
+    if (preselected && serviceSelect && SERVICE_MAP[preselected]) {
+      serviceSelect.value = SERVICE_MAP[preselected];
+    }
+
+    if (params.get('submitted') === 'true' && statusBox) {
+      showStatus(
+        statusBox,
+        'success',
+        'Thank you — your enquiry has been received. Timothy will reply by email within two business days.',
+        form.closest('[data-dark-surface]') !== null
+      );
+    }
+
+    function clearErrors() {
+      form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => {
+        el.textContent = '';
+        el.classList.add('hidden');
+      });
+      form.querySelectorAll<HTMLElement>('input, select, textarea').forEach((field) => {
+        field.removeAttribute('aria-invalid');
+      });
+    }
+
+    function setFieldError(name: string, message: string) {
+      const field = form.querySelector<HTMLElement>(`[name="${name}"]`);
+      const errorEl = form.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+      if (field) field.setAttribute('aria-invalid', 'true');
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.remove('hidden');
+        if (!form.closest('[data-dark-surface]')) {
+          errorEl.classList.remove('text-rose-400');
+          errorEl.classList.add('text-red-700');
+        }
+      }
+    }
+
+    function showStatus(
+      box: HTMLElement,
+      kind: 'success' | 'error',
+      message: string,
+      isDarkSurface: boolean
+    ) {
+      box.className = 'border px-4 py-3.5 text-sm leading-relaxed';
+      if (kind === 'success') {
+        box.classList.add(
+          ...(isDarkSurface
+            ? ['border-emerald-500/40', 'bg-emerald-950/60', 'text-emerald-200']
+            : ['border-dark-green/30', 'bg-pale-green', 'text-charcoal'])
+        );
+      } else {
+        box.classList.add(
+          ...(isDarkSurface
+            ? ['border-rose-500/40', 'bg-rose-950/50', 'text-rose-200']
+            : ['border-red-300', 'bg-red-50', 'text-red-900'])
+        );
+      }
+      box.innerHTML = message;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      clearErrors();
+      if (statusBox) statusBox.classList.add('hidden');
+
+      const formData = new FormData(form);
+      const name = String(formData.get('name') ?? '').trim();
+      const email = String(formData.get('email') ?? '').trim();
+      const service = String(formData.get('service') ?? '').trim();
+      const details = String(formData.get('details') ?? '').trim();
+
+      let firstInvalid: HTMLElement | null = null;
+      if (!name) {
+        setFieldError('name', 'Please enter your name.');
+        firstInvalid ??= form.querySelector('[name="name"]');
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setFieldError('email', 'Please enter a valid email address.');
+        firstInvalid ??= form.querySelector('[name="email"]');
+      }
+      if (!service) {
+        setFieldError('service', 'Please choose the service you need help with.');
+        firstInvalid ??= form.querySelector('[name="service"]');
+      }
+      if (details.length < 15) {
+        setFieldError('details', 'Please share a brief summary of your project (at least 15 characters).');
+        firstInvalid ??= form.querySelector('[name="details"]');
+      }
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+
+      const isDarkSurface = form.closest('[data-dark-surface]') !== null;
+      const isLocalPreview =
+        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
+      if (isLocalPreview) {
+        if (statusBox) {
+          showStatus(
+            statusBox,
+            'error',
+            'Form delivery runs through Netlify Forms once deployed to Netlify. In local preview, please email <a href="mailto:sneymedialtd@gmail.com" class="underline font-medium">sneymedialtd@gmail.com</a> directly.',
+            isDarkSurface
+          );
+        }
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Sending enquiry…';
+
+      try {
+        const body = new URLSearchParams();
+        for (const [key, value] of formData.entries()) {
+          body.append(key, String(value));
+        }
+
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        });
+
+        if (!response.ok) {
+          throw new Error(`Submission failed with status ${response.status}`);
+        }
+
+        form.reset();
+        if (statusBox) {
+          showStatus(
+            statusBox,
+            'success',
+            'Thank you — your project enquiry has been sent. We will reply by email within two business days.',
+            isDarkSurface
+          );
+        }
+      } catch {
+        if (statusBox) {
+          showStatus(
+            statusBox,
+            'error',
+            'We could not submit the form right now. Please try again or email <a href="mailto:sneymedialtd@gmail.com" class="underline font-medium">sneymedialtd@gmail.com</a> directly so your enquiry is not missed.',
+            isDarkSurface
+          );
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'Send project enquiry';
+      }
+    });
+  });
+</script>
