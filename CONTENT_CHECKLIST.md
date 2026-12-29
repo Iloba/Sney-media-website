@@ -7,7 +7,7 @@ Replace any temporary placeholder simply by overwriting the matching file inside
 
 | Slot ID | File Path | Placement | Aspect Ratio | Recommended Size |
 |---|---|---|---|---|
-| `heroPrimary` | `public/images/slots/hero-primary.jpg` | Homepage hero — primary vertical editorial image | `4:5` | `1200 × 1500 px` |
+| `heroPrimary` | `public/images/slots/hero-primary.jpg` | Homepage hero — **Live** (TikTok analytics mobile visual) | `4:5` | `1200 × 1500 px` |
 | `heroSecondary` | `public/images/slots/hero-secondary.jpg` | Homepage hero — secondary offset landscape image | `4:3` | `1200 × 900 px` |
 | `servicesFeature` | `public/images/slots/services-feature.webp` | Services section (`/` & `/services/`) — **Live** | `4:3` | `1448 × 1086 px` |
 | `veganYesCaseStudy` | `public/images/slots/vegan-yes-case-study.jpg` | Vegan Yes case study (`/`, `/work/`, `/work/vegan-yes/`) | `4:3` | `1600 × 1200 px` |

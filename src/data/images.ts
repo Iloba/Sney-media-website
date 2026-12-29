@@ -35,7 +35,7 @@ export const EDITORIAL_IMAGES: Record<ImageSlotId, EditorialImageConfig> = {
     recommendedWidth: 1200,
     recommendedHeight: 1500,
     aspectRatio: '4 / 5',
-    alt: 'Editorial digital studio work for ambitious brands',
+    alt: 'TikTok analytics screenshot showing 138K post views, 6,488 likes, and 77.4% For You reach managed by Sney Media',
     objectPosition: 'center center',
   },
   heroSecondary: {
