@@ -9,7 +9,7 @@ Replace any temporary placeholder simply by overwriting the matching file inside
 |---|---|---|---|---|
 | `heroPrimary` | `public/images/slots/hero-primary.jpg` | Homepage hero — primary vertical editorial image | `4:5` | `1200 × 1500 px` |
 | `heroSecondary` | `public/images/slots/hero-secondary.jpg` | Homepage hero — secondary offset landscape image | `4:3` | `1200 × 900 px` |
-| `servicesFeature` | `public/images/slots/services-feature.jpg` | Services section (`/` & `/services/`) — wide landscape visual | `16:9` | `1920 × 1080 px` |
+| `servicesFeature` | `public/images/slots/services-feature.webp` | Services section (`/` & `/services/`) — **Live** | `4:3` | `1448 × 1086 px` |
 | `veganYesCaseStudy` | `public/images/slots/vegan-yes-case-study.jpg` | Vegan Yes case study (`/`, `/work/`, `/work/vegan-yes/`) | `4:3` | `1600 × 1200 px` |
 | `julisWayCaseStudy` | `public/images/slots/julis-way-case-study.jpg` | Juli's Way case study (`/`, `/work/`, `/work/julis-way/`) | `4:3` | `1600 × 1200 px` |
 | `aboutAgency` | `public/images/slots/about-agency.jpg` | About Sney Media (`/` & `/about/`) — agency landscape visual | `16:10` | `1800 × 1125 px` |
