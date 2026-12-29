@@ -9,6 +9,8 @@ interface Props {
 const { variant = 'dark', formId = 'project-enquiry-form' } = Astro.props;
 const isDark = variant === 'dark';
 
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xaejvzkg';
+
 const labelClasses = isDark
   ? 'block text-sm font-medium text-slate-300'
   : 'block text-sm font-medium text-charcoal';
@@ -24,22 +26,25 @@ const selectClasses = isDark
 
 <form
   id={formId}
-  name="project-enquiry"
   method="POST"
-  action="/contact/?submitted=true"
-  data-netlify="true"
-  netlify-honeypot="bot-field"
+  action={FORMSPREE_ENDPOINT}
   data-enquiry-form
   novalidate
   class="space-y-7"
 >
-  <input type="hidden" name="form-name" value="project-enquiry" />
-  <p class="hidden" aria-hidden="true">
-    <label>
-      Do not fill this out if you are human:{' '}
-      <input name="bot-field" tabindex="-1" autocomplete="off" />
+  <!-- Formspree spam protection honeypot -->
+  <div class="hidden" aria-hidden="true">
+    <label for={`${formId}-gotcha`}>
+      Leave this field empty
     </label>
-  </p>
+    <input
+      id={`${formId}-gotcha`}
+      type="text"
+      name="_gotcha"
+      tabindex="-1"
+      autocomplete="off"
+    />
+  </div>
 
   <div class="grid grid-cols-1 gap-7 sm:grid-cols-2">
     <div>
@@ -177,6 +182,8 @@ const selectClasses = isDark
 </form>
 
 <script>
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xaejvzkg';
+
   const SERVICE_MAP: Record<string, string> = {
     'website-design-development': 'Website design & development',
     'social-media-management': 'Social media management',
@@ -193,15 +200,6 @@ const selectClasses = isDark
     const preselected = params.get('service');
     if (preselected && serviceSelect && SERVICE_MAP[preselected]) {
       serviceSelect.value = SERVICE_MAP[preselected];
-    }
-
-    if (params.get('submitted') === 'true' && statusBox) {
-      showStatus(
-        statusBox,
-        'success',
-        'Thank you — your enquiry has been received. Timothy will reply by email within two business days.',
-        form.closest('[data-dark-surface]') !== null
-      );
     }
 
     function clearErrors() {
@@ -257,10 +255,17 @@ const selectClasses = isDark
       if (statusBox) statusBox.classList.add('hidden');
 
       const formData = new FormData(form);
+      const gotcha = String(formData.get('_gotcha') ?? '').trim();
       const name = String(formData.get('name') ?? '').trim();
+      const business = String(formData.get('business') ?? '').trim();
       const email = String(formData.get('email') ?? '').trim();
       const service = String(formData.get('service') ?? '').trim();
       const details = String(formData.get('details') ?? '').trim();
+
+      // Silently stop obvious bot submissions caught by the honeypot
+      if (gotcha) {
+        return;
+      }
 
       let firstInvalid: HTMLElement | null = null;
       if (!name) {
@@ -286,38 +291,46 @@ const selectClasses = isDark
       }
 
       const isDarkSurface = form.closest('[data-dark-surface]') !== null;
-      const isLocalPreview =
-        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
 
-      if (isLocalPreview) {
-        if (statusBox) {
-          showStatus(
-            statusBox,
-            'error',
-            'Form delivery runs through Netlify Forms once deployed to Netlify. In local preview, please email <a href="mailto:sneymedialtd@gmail.com" class="underline font-medium">sneymedialtd@gmail.com</a> directly.',
-            isDarkSurface
-          );
-        }
-        return;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.setAttribute('aria-busy', 'true');
       }
-
-      if (submitBtn) submitBtn.disabled = true;
       if (submitLabel) submitLabel.textContent = 'Sending enquiry…';
 
       try {
-        const body = new URLSearchParams();
-        for (const [key, value] of formData.entries()) {
-          body.append(key, String(value));
-        }
-
-        const response = await fetch('/', {
+        const response = await fetch(FORMSPREE_ENDPOINT, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: body.toString(),
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            name,
+            business,
+            email,
+            service,
+            details,
+            _replyto: email,
+            _subject: `New project enquiry: ${service} — ${name}`,
+            page: window.location.pathname,
+            _gotcha: gotcha,
+          }),
         });
 
-        if (!response.ok) {
-          throw new Error(`Submission failed with status ${response.status}`);
+        let result: { ok?: boolean; errors?: Array<{ message?: string }> } | null = null;
+        try {
+          result = await response.json();
+        } catch {
+          result = null;
+        }
+
+        if (!response.ok || result?.ok !== true) {
+          const serverError = result?.errors
+            ?.map((err) => err.message)
+            .filter(Boolean)
+            .join(' ');
+          throw new Error(serverError || `Submission failed with status ${response.status}`);
         }
 
         form.reset();
@@ -325,21 +338,25 @@ const selectClasses = isDark
           showStatus(
             statusBox,
             'success',
-            'Thank you — your project enquiry has been sent. We will reply by email within two business days.',
+            'Thank you for reaching out! Our team will get back to you within two business days.',
             isDarkSurface
           );
         }
       } catch {
+        // Keep the user's inputs intact so they can retry without retyping
         if (statusBox) {
           showStatus(
             statusBox,
             'error',
-            'We could not submit the form right now. Please try again or email <a href="mailto:sneymedialtd@gmail.com" class="underline font-medium">sneymedialtd@gmail.com</a> directly so your enquiry is not missed.',
+            'We could not send your enquiry right now. Your details are still here — please try again, or email <a href="mailto:sneymedialtd@gmail.com" class="underline font-medium">sneymedialtd@gmail.com</a> directly.',
             isDarkSurface
           );
         }
       } finally {
-        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute('aria-busy');
+        }
         if (submitLabel) submitLabel.textContent = 'Send project enquiry';
       }
     });
