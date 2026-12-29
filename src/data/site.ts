@@ -1,16 +1,19 @@
 export const SITE = {
-  name: 'Sney Media Ltd',
+  name: 'Sney Media Limited',
   shortName: 'Sney Media',
   domain: 'https://sneymedia.com',
   email: 'sneymedialtd@gmail.com',
   rcNumber: 'RC 9159158',
+  rcDigits: '9159158',
   country: 'Nigeria',
   founder: 'Timothy Iloba',
   year: 2026,
-  defaultTitle: 'Sney Media — Websites, Social Media & E-commerce Support',
+  defaultTitle: 'Sney Media | Web Design & Social Media Marketing Agency',
   defaultDescription:
-    'Sney Media Ltd is a digital agency in Nigeria helping ambitious businesses in the UK, US, and worldwide grow through websites, social media, and e-commerce support.',
-  ogImage: '/images/og-share.png',
+    'Sney Media is an international digital agency helping ambitious brands grow through website development, e-commerce solutions and social media marketing.',
+  ogImage: '/images/og-share.jpg',
+  ogImageAlt:
+    'Sney Media — Web design, e-commerce development and social media marketing agency serving businesses worldwide',
 } as const;
 
 export const NAV_LINKS = [
@@ -120,7 +123,7 @@ export const CHEF_MAURO_TESTIMONIAL: VideoTestimonialData = {
   location: 'London, UK',
   context: 'TikTok & Instagram management · July 2025 – May 2026',
   videoSrc: '/media/chef-mauro-testimonial.mp4',
-  posterSrc: '/media/chef-mauro-poster.jpg',
+  posterSrc: '/media/chef-mauro-poster.webp',
   posterWidth: 540,
   posterHeight: 960,
   captionsSrc: '/media/chef-mauro-captions.vtt',
@@ -137,7 +140,7 @@ export const JULIS_WAY_TESTIMONIAL: VideoTestimonialData = {
   location: 'United States',
   context: 'E-commerce website build & marketing support',
   videoSrc: '/media/julis-way-testimonial.mp4',
-  posterSrc: '/media/julis-way-poster.jpg',
+  posterSrc: '/media/julis-way-poster.webp',
   posterWidth: 480,
   posterHeight: 852,
   captionsSrc: '/media/julis-way-captions.vtt',

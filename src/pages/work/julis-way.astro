@@ -7,9 +7,14 @@ import { JULIS_WAY_TESTIMONIAL } from '../../data/site';
 ---
 
 <BaseLayout
-  title="Juli's Way Case Study — Sney Media"
-  description="E-commerce website build and ongoing maintenance for Juli's Way in the United States, delivered by Sney Media Ltd."
+  title="Juli's Way Case Study | E-commerce Website Build — Sney Media"
+  description="E-commerce website design, development and ongoing maintenance for Juli's Way, a US plant-based food brand supported remotely by Sney Media."
   ogType="article"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Work', path: '/work/' },
+    { name: "Juli's Way", path: '/work/julis-way/' },
+  ]}
 >
   <!-- Editorial dark header -->
   <section data-dark-surface class="bg-charcoal pb-16 pt-10 text-white md:pb-22 md:pt-14">
@@ -96,11 +101,25 @@ import { JULIS_WAY_TESTIMONIAL } from '../../data/site';
           <div class="border-t-2 border-charcoal pt-6">
             <h2 class="font-display text-2xl font-light text-charcoal">What we handled</h2>
             <ul class="mt-5 divide-y divide-slate-200 border-y border-slate-200 text-sm text-charcoal">
-              <li class="py-4">E-commerce website design and build</li>
-              <li class="py-4">Ongoing technical maintenance and updates</li>
+              <li class="py-4">
+                <a href="/services/#website-design-development" class="text-dark-green underline decoration-dark-green/35 underline-offset-4 hover:decoration-dark-green">
+                  E-commerce website design and build
+                </a>
+              </li>
+              <li class="py-4">
+                <a href="/services/#ecommerce-website-support" class="text-dark-green underline decoration-dark-green/35 underline-offset-4 hover:decoration-dark-green">
+                  Ongoing technical maintenance and updates
+                </a>
+              </li>
               <li class="py-4">Product and page content updates as the brand grew</li>
               <li class="py-4">Direct remote support across Nigeria and US time zones</li>
             </ul>
+            <p class="mt-5 text-sm text-muted">
+              Pair your storefront with steady{' '}
+              <a href="/services/#social-media-management" class="font-medium text-dark-green underline underline-offset-4 hover:text-charcoal">
+                social media management
+              </a>.
+            </p>
           </div>
         </aside>
       </div>

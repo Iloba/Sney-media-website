@@ -2,12 +2,50 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArrowButton from '../components/ArrowButton.astro';
 import EditorialImage from '../components/EditorialImage.astro';
-import { PROCESS_STEPS, SERVICES } from '../data/site';
+import { PROCESS_STEPS, SERVICES, SITE } from '../data/site';
+
+const serviceStructuredData = [
+  {
+    '@type': 'Service',
+    name: 'Website design and development',
+    serviceType: 'Website design agency',
+    description:
+      'Responsive website design and development for ambitious businesses, including website design for vegan, ethical, and growing brands.',
+    provider: { '@id': `${SITE.domain}/#organization` },
+    url: `${SITE.domain}/services/#website-design-development`,
+    areaServed: ['United Kingdom', 'United States', 'Canada', 'Europe', 'Australia', 'Nigeria'],
+  },
+  {
+    '@type': 'Service',
+    name: 'Social media management and content marketing',
+    serviceType: 'Social media marketing agency',
+    description:
+      'Social media management for small businesses, short-form video editing, content planning, and reporting across TikTok and Instagram.',
+    provider: { '@id': `${SITE.domain}/#organization` },
+    url: `${SITE.domain}/services/#social-media-management`,
+    areaServed: ['United Kingdom', 'United States', 'Canada', 'Europe', 'Australia', 'Nigeria'],
+  },
+  {
+    '@type': 'Service',
+    name: 'E-commerce website development and support',
+    serviceType: 'E-commerce website development',
+    description:
+      'E-commerce storefront builds, ongoing maintenance, product and content updates, and storefront improvements.',
+    provider: { '@id': `${SITE.domain}/#organization` },
+    url: `${SITE.domain}/services/#ecommerce-website-support`,
+    areaServed: ['United Kingdom', 'United States', 'Canada', 'Europe', 'Australia', 'Nigeria'],
+  },
+];
 ---
 
 <BaseLayout
-  title="Services — Sney Media"
-  description="Website design and development, social media management, and e-commerce website support from Sney Media Ltd."
+  title="Services | Web Design, E-commerce & Social Media — Sney Media"
+  description="Website design agency, e-commerce website development, social media management for small businesses, and content marketing for brands worldwide."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services/' },
+  ]}
+  extraStructuredData={serviceStructuredData}
 >
   <section data-dark-surface class="bg-charcoal py-16 text-white md:py-24">
     <div class="site-container">
@@ -74,9 +112,21 @@ import { PROCESS_STEPS, SERVICES } from '../data/site';
                   <div class="mt-6 bg-pale-green p-5 text-sm leading-relaxed text-charcoal">
                     <p class="font-medium text-charcoal">How remote video works</p>
                     <p class="mt-1.5 text-muted">
-                      You capture short raw clips on your phone using simple prompts we send over. We handle the planning, editing, captions, publishing, and reporting — no on-site filming needed.
+                      You capture short raw clips on your phone using simple prompts we send over. We handle the planning, editing, captions, publishing, and reporting — no on-site filming needed. See how this worked for{' '}
+                      <a href="/work/vegan-yes/" class="font-medium text-dark-green underline underline-offset-4 hover:text-charcoal">
+                        Vegan Yes in London
+                      </a>.
                     </p>
                   </div>
+                )}
+
+                {service.id === 'ecommerce-website-support' && (
+                  <p class="mt-6 text-sm text-muted">
+                    Explore our US e-commerce build and ongoing care for{' '}
+                    <a href="/work/julis-way/" class="font-medium text-dark-green underline underline-offset-4 hover:text-charcoal">
+                      Juli&rsquo;s Way
+                    </a>.
+                  </p>
                 )}
               </div>
             </article>

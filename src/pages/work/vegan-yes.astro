@@ -7,9 +7,14 @@ import { CHEF_MAURO_TESTIMONIAL } from '../../data/site';
 ---
 
 <BaseLayout
-  title="Vegan Yes Case Study — Sney Media"
-  description="How Sney Media helped Vegan Yes in London grow from 114 to 1,500+ TikTok followers and 50+ walk-in customers between July 2025 and May 2026."
+  title="Vegan Yes Case Study | Vegan Social Media Marketing — Sney Media"
+  description="How Sney Media grew Vegan Yes in London from 114 to 1,500+ TikTok followers and 50+ walk-in customers (July 2025–May 2026) via social media and content."
   ogType="article"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Work', path: '/work/' },
+    { name: 'Vegan Yes', path: '/work/vegan-yes/' },
+  ]}
 >
   <!-- Editorial dark header -->
   <section data-dark-surface class="bg-charcoal pb-16 pt-10 text-white md:pb-22 md:pt-14">
@@ -154,11 +159,21 @@ import { CHEF_MAURO_TESTIMONIAL } from '../../data/site';
           <div class="border-t-2 border-charcoal pt-6">
             <h2 class="font-display text-2xl font-light text-charcoal">What we handled</h2>
             <ul class="mt-5 divide-y divide-slate-200 border-y border-slate-200 text-sm text-charcoal">
-              <li class="py-4">TikTok and Instagram channel management</li>
+              <li class="py-4">
+                <a href="/services/#social-media-management" class="text-dark-green underline decoration-dark-green/35 underline-offset-4 hover:decoration-dark-green">
+                  TikTok and Instagram channel management
+                </a>
+              </li>
               <li class="py-4">Content strategy and publishing schedule</li>
               <li class="py-4">Short-form video and photo editing from client footage</li>
               <li class="py-4">Consistent publishing and growth tracking (July 2025 &ndash; May 2026)</li>
             </ul>
+            <p class="mt-5 text-sm text-muted">
+              Looking for a website too? See our{' '}
+              <a href="/services/#website-design-development" class="font-medium text-dark-green underline underline-offset-4 hover:text-charcoal">
+                website design for vegan and growing businesses
+              </a>.
+            </p>
           </div>
         </aside>
       </div>

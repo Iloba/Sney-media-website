@@ -6,8 +6,12 @@ import { SITE } from '../data/site';
 ---
 
 <BaseLayout
-  title="About — Sney Media"
-  description="Meet Sney Media Ltd — a Nigerian-registered digital agency (RC 9159158) working remotely with international clients."
+  title="About Sney Media | International Digital Marketing Agency"
+  description="Learn about Sney Media Limited (RC 9159158), a Nigerian-registered digital agency serving the UK, US, Canada, Europe and Australia."
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about/' },
+  ]}
 >
   <section data-dark-surface class="bg-charcoal py-16 text-white md:py-24">
     <div class="site-container">
@@ -20,7 +24,7 @@ import { SITE } from '../data/site';
           Digital craft built for <span class="sm-underline">real</span> growth.
         </h1>
         <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
-          {SITE.name} ({SITE.rcNumber}) is a Nigerian-registered digital agency working remotely with growing businesses across the UK, US, Nigeria, and beyond.
+          {SITE.name} ({SITE.rcNumber}) is a Nigerian-registered international digital marketing agency working remotely with growing businesses across the UK, US, Canada, Europe, Australia, and beyond.
         </p>
       </div>
     </div>

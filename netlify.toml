@@ -2,6 +2,14 @@
   command = "npm run build"
   publish = "dist"
 
+# Canonical apex domain redirect (activates automatically once www DNS points to Netlify)
+[[redirects]]
+  from = "https://www.sneymedia.com/*"
+  to = "https://sneymedia.com/:splat"
+  status = 301
+  force = true
+
+# Security & caching headers
 [[headers]]
   for = "/*"
   [headers.values]
@@ -18,9 +26,9 @@
 [[headers]]
   for = "/images/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
 
 [[headers]]
   for = "/media/*"
   [headers.values]
-    Cache-Control = "public, max-age=604800"
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"

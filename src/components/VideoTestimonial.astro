@@ -36,8 +36,8 @@ const videoLabel = `Video testimonial from ${t.speaker} (${t.business})`;
         alt={videoLabel}
         width={t.posterWidth}
         height={t.posterHeight}
-        loading="eager"
-        decoding="sync"
+        loading="lazy"
+        decoding="async"
         class="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
       <div
