@@ -2,13 +2,6 @@
   command = "npm run build"
   publish = "dist"
 
-# Canonical apex domain redirect (activates automatically once www DNS points to Netlify)
-[[redirects]]
-  from = "https://www.sneymedia.com/*"
-  to = "https://sneymedia.com/:splat"
-  status = 301
-  force = true
-
 # Security & caching headers
 [[headers]]
   for = "/*"

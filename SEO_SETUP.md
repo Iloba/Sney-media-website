@@ -8,7 +8,7 @@ No tracking scripts or placeholder verification IDs are hardcoded into the site.
 - Confirm DNS preserves all email records (`MX`, `SPF`, `DKIM`, `DMARC`) — see [`DEPLOYMENT.md`](./DEPLOYMENT.md).
 - Configure your host so **both** `sneymedia.com` and `www.sneymedia.com` point to your deployment:
   - **Preferred canonical domain:** `https://sneymedia.com`
-  - Redirect rules (`301`) from `www.sneymedia.com` → `https://sneymedia.com` are already configured in [`netlify.toml`](./netlify.toml) and [`vercel.json`](./vercel.json).
+  - **Domain redirects temporarily removed:** No `www` / apex redirect rules are active in [`vercel.json`](./vercel.json) or [`netlify.toml`](./netlify.toml), so both your Vercel/Netlify preview URL and `sneymedia.com` work independently without redirect loops. Once your domain is connected and verified, configure the single canonical redirect (`www` → apex OR apex → `www`) in **one place only** (your host's Domains dashboard — not both the dashboard and config files).
 - Staging / preview deploys automatically emit `noindex, nofollow` in `<meta name="robots">` and `Disallow: /` in `robots.txt` whenever Netlify `CONTEXT !== "production"` or Vercel `VERCEL_ENV !== "production"`.
 
 ## 2. Google Search Console
