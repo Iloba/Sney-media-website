@@ -1,35 +1,27 @@
-# Pre-Launch Content & Asset Approval Checklist
+# Sney Media — Editable Image Slots & Launch Checklist
 
-This checklist tracks items that require Timothy Iloba's explicit confirmation or upgraded assets before publishing `sneymedia.com` live.
+## Central Image Configuration
+All six photography placements are managed from a single file: [`src/data/images.ts`](./src/data/images.ts).
 
-## 1. Brand Logo
-- **Current state:** Uses the unmodified original SM monogram cropped cleanly from the supplied logo (`public/images/Sney_Media_Web_Logo.png`, 186×129) with `RC: 9159158` moved to the footer. Original master is archived at `public/images/sney-media-logo-original.png`. Favicon (`public/favicon.png`) and Apple Touch Icon (`public/apple-touch-icon.png`) use the unmodified SM mark.
-- **Upgrade when ready:** Replace `public/images/Sney_Media_Web_Logo.png` with a higher-resolution PNG/SVG master (keeping identical filename/aspect ratio) once supplied.
+Replace any temporary placeholder simply by overwriting the matching file inside `public/images/slots/` (no code changes needed), or update its `src` and `alt` fields in `src/data/images.ts`.
 
-## 2. Vegan Yes Case Study (`/work/vegan-yes/`)
-- **Current state:**
-  - Includes founder-reported metrics for **July 2025–May 2026** (`114 → 1,500+` TikTok followers; `50+` walk-in customers reported from social outreach; local visit intent; attention from prominent vegan personalities), clearly dated and qualified.
-  - Includes the real **Chef Mauro** video testimonial (`public/media/chef-mauro-testimonial.mp4`), extracted smiling poster (`public/media/chef-mauro-poster.jpg`), WebVTT captions (`public/media/chef-mauro-captions.vtt`), and verbatim transcript.
-  - Links to official accounts (`https://www.tiktok.com/@vegan_yes_london` and `https://www.instagram.com/vegan_yes/`) with clear attribution boundary.
-- **Pending Timothy's confirmation before adding:**
-  - Confirm publication permission for Chef Mauro's video testimonial on `sneymedia.com`.
-  - Confirm whether Timothy personally contributed to each candidate post before embedding or citing them:
-    - `https://www.tiktok.com/@vegan_yes_london/photo/7574324904577830166`
-    - `https://www.tiktok.com/@vegan_yes_london/video/7530920702858235158`
-    - `https://www.tiktok.com/@vegan_yes_london/photo/7614394885143153942`
-  - Supply approved channel growth screenshots from July 2025–May 2026 to replace or complement the summary cards.
+| Slot ID | File Path | Placement | Aspect Ratio | Recommended Size |
+|---|---|---|---|---|
+| `heroPrimary` | `public/images/slots/hero-primary.jpg` | Homepage hero — primary vertical editorial image | `4:5` | `1200 × 1500 px` |
+| `heroSecondary` | `public/images/slots/hero-secondary.jpg` | Homepage hero — secondary offset landscape image | `4:3` | `1200 × 900 px` |
+| `servicesFeature` | `public/images/slots/services-feature.jpg` | Services section (`/` & `/services/`) — wide landscape visual | `16:9` | `1920 × 1080 px` |
+| `veganYesCaseStudy` | `public/images/slots/vegan-yes-case-study.jpg` | Vegan Yes case study (`/`, `/work/`, `/work/vegan-yes/`) | `4:3` | `1600 × 1200 px` |
+| `julisWayCaseStudy` | `public/images/slots/julis-way-case-study.jpg` | Juli's Way case study (`/`, `/work/`, `/work/julis-way/`) | `4:3` | `1600 × 1200 px` |
+| `aboutAgency` | `public/images/slots/about-agency.jpg` | About Sney Media (`/` & `/about/`) — agency landscape visual | `16:10` | `1800 × 1125 px` |
 
-## 3. Juli's Way Case Study (`/work/julis-way/`)
-- **Current state:** Accurately describes Timothy's US e-commerce website build and ongoing maintenance with zero fabricated numeric claims, plus the real **Juli's Way** client video review (`public/media/julis-way-testimonial.mp4`), poster (`public/media/julis-way-poster.jpg`), WebVTT captions (`public/media/julis-way-captions.vtt`), and verbatim transcript featured on both `/` and `/work/julis-way/`.
-- **Pending client/Timothy approval before adding:**
-  - Authorised storefront screenshot(s) (desktop and mobile) to complement the case study presentation.
-  - Confirmed engagement dates and scope summary.
+## Media Already Live
+- **Brand logo:** `public/images/Sney_Media_Web_Logo.png` (replace with high-resolution PNG/SVG master when available; unmodified archive kept at `public/images/sney-media-logo-original.png`).
+- **Chef Mauro (Vegan Yes) video review:** `public/media/chef-mauro-testimonial.mp4`, `public/media/chef-mauro-poster.jpg`, `public/media/chef-mauro-captions.vtt`.
+- **Juli's Way (Vegan Love Burger) video review:** `public/media/julis-way-testimonial.mp4`, `public/media/julis-way-poster.jpg`, `public/media/julis-way-captions.vtt`.
 
-## 4. Founder & Optional Earlier Work
-- **Timothy Iloba portrait:** Currently displays a clean typographic founder card (`TI`) on `/` and `/about/`. Once Timothy supplies a portrait photo, add it to `public/images/timothy-iloba.jpg` and swap it into the founder card.
-- **Optional earlier work (`P&A Football Academy`, `Intercarlin`):** Intentionally excluded from initial launch until client permission and accurate agency/founder attribution are confirmed.
-
-## 5. Contact Flow & Pricing
-- No fixed prices are displayed publicly.
-- Contact email currently uses verified fallback `sneymedialtd@gmail.com`.
-- Confirm real Netlify Forms submission delivery to `sneymedialtd@gmail.com` on the Netlify staging deploy before pointing `sneymedia.com`.
+## Pre-Launch Checks
+- Confirm Netlify Forms email notifications go to `sneymedialtd@gmail.com` (see [`DEPLOYMENT.md`](./DEPLOYMENT.md)).
+- Optional Vegan Yes candidate post links to review with Timothy before adding to `/work/vegan-yes/`:
+  - `https://www.tiktok.com/@vegan_yes_london/photo/7574324904577830166`
+  - `https://www.tiktok.com/@vegan_yes_london/video/7530920702858235158`
+  - `https://www.tiktok.com/@vegan_yes_london/photo/7614394885143153942`

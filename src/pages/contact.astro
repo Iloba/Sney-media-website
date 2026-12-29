@@ -5,47 +5,45 @@ import { SITE } from '../data/site';
 ---
 
 <BaseLayout
-  title="Contact — Sney Media Ltd"
+  title="Contact — Sney Media"
   description="Start a website, social media management, or e-commerce support project with Sney Media Ltd. Remote collaboration with international clients."
 >
-  <section data-dark-surface class="bg-charcoal py-20 text-white md:py-24">
+  <section data-dark-surface class="bg-charcoal py-16 text-white md:py-22">
     <div class="site-container">
-      <div class="max-w-4xl" data-reveal>
-        <p class="inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-emerald-400">
+      <div class="max-w-4xl">
+        <p class="inline-flex items-center gap-2.5 text-sm font-medium text-emerald-400">
           <span class="h-2 w-2 rounded-full bg-brand-green" aria-hidden="true"></span>
-          Contact
+          <span>Contact</span>
         </p>
-        <h1 class="mt-5 font-display text-4xl font-light leading-[1.08] tracking-[-0.025em] sm:text-5xl lg:text-[4rem]">
+        <h1 class="mt-4 font-display text-4xl font-light leading-[1.08] tracking-[-0.025em] sm:text-5xl lg:text-[4rem]">
           Let&rsquo;s build something that <span class="sm-underline">works</span>.
         </h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
-          Tell us about your project. We collaborate remotely with business owners worldwide and reply directly with clear, practical next steps.
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
+          Tell us about your project. We collaborate remotely with business owners worldwide and reply personally with clear, practical next steps.
         </p>
       </div>
     </div>
   </section>
 
-  <section class="bg-white py-20 md:py-28">
+  <section class="bg-white py-16 md:py-24">
     <div class="site-container">
-      <div class="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-        <div class="lg:col-span-7" data-reveal>
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
           <h2 class="font-display text-2xl font-light text-charcoal sm:text-3xl">
             Tell us about your project
           </h2>
           <p class="mt-2 text-sm text-muted">
-            Fields marked with <span class="text-dark-green">*</span> are required. We only ask for what we need to reply thoughtfully.
+            Fields marked with <span class="text-dark-green">*</span> are required.
           </p>
           <div class="mt-8">
             <ContactForm variant="light" formId="contact-page-enquiry" />
           </div>
         </div>
 
-        <aside class="space-y-12 lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-12" data-reveal data-delay="1">
+        <aside class="space-y-10 lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-12">
           <div>
-            <p class="text-xs font-medium uppercase tracking-[0.16em] text-dark-green">
-              Direct email
-            </p>
-            <p class="mt-3">
+            <p class="text-sm font-medium text-dark-green">Direct email</p>
+            <p class="mt-2.5">
               <a
                 href={`mailto:${SITE.email}`}
                 class="font-sans text-2xl font-medium text-charcoal underline decoration-brand-green underline-offset-4 hover:text-dark-green"
@@ -53,30 +51,19 @@ import { SITE } from '../data/site';
                 {SITE.email}
               </a>
             </p>
-            <div class="mt-5 space-y-1 text-sm text-muted">
+            <div class="mt-4 space-y-1 text-sm text-muted">
               <p class="font-medium text-charcoal">{SITE.name}</p>
               <p>Registered in {SITE.country} &middot; {SITE.rcNumber}</p>
               <p>Remote international collaboration</p>
             </div>
           </div>
 
-          <div class="border-t border-slate-200 pt-8">
-            <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-              What happens next
-            </p>
-            <ol class="mt-5 divide-y divide-slate-200 border-y border-slate-200 text-sm text-muted">
-              <li class="flex gap-4 py-4">
-                <span class="font-sans font-medium text-dark-green">01</span>
-                <span>Timothy reads your enquiry personally—no automated sales sequences.</span>
-              </li>
-              <li class="flex gap-4 py-4">
-                <span class="font-sans font-medium text-dark-green">02</span>
-                <span>We reply by email within two business days with initial thoughts or clarifying questions.</span>
-              </li>
-              <li class="flex gap-4 py-4">
-                <span class="font-sans font-medium text-dark-green">03</span>
-                <span>If it&rsquo;s a good match, we book a short remote call and share a clear scope and quote.</span>
-              </li>
+          <div class="border-t border-slate-200 pt-7">
+            <p class="text-sm font-medium text-charcoal">What happens next</p>
+            <ol class="mt-4 divide-y divide-slate-200 border-y border-slate-200 text-sm text-muted">
+              <li class="py-3.5">Timothy reads your enquiry personally.</li>
+              <li class="py-3.5">We reply within two business days with initial thoughts or a few quick questions.</li>
+              <li class="py-3.5">If it feels like a good fit, we arrange a short call and send a clear scope and quote.</li>
             </ol>
           </div>
         </aside>

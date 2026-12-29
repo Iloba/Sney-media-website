@@ -1,142 +1,105 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArrowButton from '../../components/ArrowButton.astro';
+import EditorialImage from '../../components/EditorialImage.astro';
 import VideoTestimonial from '../../components/VideoTestimonial.astro';
 import { JULIS_WAY_TESTIMONIAL } from '../../data/site';
 ---
 
 <BaseLayout
-  title="Juli's Way Case Study — Sney Media Ltd"
-  description="E-commerce website build and ongoing maintenance for Juli's Way (US), delivered by Sney Media founder Timothy Iloba."
+  title="Juli's Way Case Study — Sney Media"
+  description="E-commerce website build and ongoing maintenance for Juli's Way in the United States, delivered by Sney Media Ltd."
   ogType="article"
 >
   <!-- Editorial dark header -->
-  <section data-dark-surface class="bg-charcoal pb-16 pt-12 text-white md:pb-24 md:pt-16">
+  <section data-dark-surface class="bg-charcoal pb-16 pt-10 text-white md:pb-22 md:pt-14">
     <div class="site-container">
-      <nav aria-label="Breadcrumb" class="mb-8 text-sm">
+      <nav aria-label="Breadcrumb" class="mb-7 text-sm">
         <a
           href="/work/"
           class="inline-flex items-center gap-2 text-slate-300 transition-colors hover:text-emerald-300"
         >
           <span aria-hidden="true">&larr;</span>
-          <span>All selected work</span>
+          <span>All work</span>
         </a>
       </nav>
 
-      <div class="grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
-        <div class="lg:col-span-7" data-reveal>
-          <p class="inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.16em] text-emerald-400">
+      <div class="grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="inline-flex items-center gap-2.5 text-sm font-medium text-emerald-400">
             <span class="h-2 w-2 rounded-full bg-brand-green" aria-hidden="true"></span>
-            Case study &middot; United States
+            <span>Juli&rsquo;s Way &middot; United States</span>
           </p>
-          <h1 class="mt-4 font-display text-4xl font-light leading-[1.08] tracking-[-0.025em] sm:text-5xl lg:text-[3.85rem]">
-            E-commerce Storefront Build &amp; Ongoing Care for{' '}
-            <span class="sm-underline">Juli&rsquo;s Way</span>
+          <h1 class="mt-4 font-display text-4xl font-light leading-[1.08] tracking-[-0.025em] sm:text-5xl lg:text-[3.75rem]">
+            E-commerce storefront build and ongoing support for{' '}
+            <span class="sm-underline">Juli&rsquo;s Way</span>.
           </h1>
-          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
-            Designing, building, and maintaining an online storefront for a US client—providing reliable remote technical support and steady store updates over time.
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
+            Designing, building, and maintaining an online storefront for a US plant-based food brand — giving them a clean website and dependable ongoing technical care.
           </p>
 
-          <dl class="mt-10 grid grid-cols-2 gap-6 border-t border-white/15 pt-7 sm:grid-cols-4">
+          <dl class="mt-9 grid grid-cols-2 gap-6 border-t border-white/15 pt-6 sm:grid-cols-4">
             <div>
-              <dt class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate-400">
-                Client
-              </dt>
-              <dd class="mt-1.5 text-sm font-medium text-white">Juli&rsquo;s Way</dd>
+              <dt class="text-xs text-slate-400">Client</dt>
+              <dd class="mt-1 text-sm font-medium text-white">Juli&rsquo;s Way</dd>
             </div>
             <div>
-              <dt class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate-400">
-                Location
-              </dt>
-              <dd class="mt-1.5 text-sm font-medium text-white">United States</dd>
+              <dt class="text-xs text-slate-400">Location</dt>
+              <dd class="mt-1 text-sm font-medium text-white">United States</dd>
             </div>
             <div>
-              <dt class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate-400">
-                Service
-              </dt>
-              <dd class="mt-1.5 text-sm font-medium text-white">E-commerce build &amp; care</dd>
+              <dt class="text-xs text-slate-400">Service</dt>
+              <dd class="mt-1 text-sm font-medium text-white">E-commerce build &amp; care</dd>
             </div>
             <div>
-              <dt class="text-[11px] font-medium uppercase tracking-[0.14em] text-slate-400">
-                Engagement
-              </dt>
-              <dd class="mt-1.5 text-sm font-medium text-white">Build &amp; maintenance</dd>
+              <dt class="text-xs text-slate-400">Collaboration</dt>
+              <dd class="mt-1 text-sm font-medium text-white">Remote (Nigeria &ndash; US)</dd>
             </div>
           </dl>
         </div>
 
-        <!-- Architectural visual plate (honest status pending client screenshots) -->
-        <div class="lg:col-span-5" data-reveal="scale">
-          <div class="sm-editorial-grid flex min-h-[300px] flex-col justify-between border border-white/15 bg-ink-soft/60 p-7">
-            <div class="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-slate-300">
-              <span>US E-commerce Storefront</span>
-              <span class="h-2 w-2 rounded-full bg-accent-red" aria-hidden="true"></span>
-            </div>
-
-            <div class="my-8">
-              <p class="font-display text-2xl font-light text-white">
-                Built for dependable day-to-day retail.
-              </p>
-              <p class="mt-3 text-sm leading-relaxed text-slate-300">
-                Clean storefront structure, routine product and content updates, and direct remote developer care across time zones.
-              </p>
-            </div>
-
-            <p class="border-t border-white/15 pt-4 text-xs text-slate-400">
-              Authorised live storefront screenshots and engagement dates will be published once client approval is confirmed.
-            </p>
-          </div>
+        <div class="lg:col-span-5">
+          <EditorialImage
+            slot="julisWayCaseStudy"
+            priority
+            sizes="(min-width: 1024px) 40vw, 100vw"
+          />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Challenge, Scope & Responsibilities -->
-  <section class="bg-white py-20 md:py-28">
+  <!-- Story & responsibilities -->
+  <section class="bg-white py-16 md:py-24">
     <div class="site-container">
-      <div class="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-        <div class="space-y-12 lg:col-span-7" data-reveal>
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="space-y-10 lg:col-span-7" data-reveal>
           <div>
-            <p class="text-xs font-medium uppercase tracking-[0.16em] text-dark-green">01 &middot; Context</p>
-            <h2 class="mt-3 font-display text-3xl font-light text-charcoal">
-              Challenge &amp; business objective
-            </h2>
-            <p class="mt-5 text-base leading-relaxed text-muted">
-              An online retail storefront cannot simply be launched and forgotten. Product catalogues evolve, content changes with seasons and promotions, and technical issues need dependable resolution before they cost customer trust.
+            <h2 class="font-display text-3xl font-light text-charcoal">The challenge</h2>
+            <p class="mt-4 text-base leading-relaxed text-muted">
+              An online food brand needs more than a website launched once — it needs a clean, welcoming storefront that makes new products easy to discover, paired with reliable ongoing support whenever products, pages, or updates need attention.
             </p>
             <p class="mt-4 text-base leading-relaxed text-muted">
-              Juli&rsquo;s Way needed a reliable developer who could both build its e-commerce website cleanly and remain available for ongoing maintenance and updates across Nigeria and US time zones.
+              Juli&rsquo;s Way wanted a hands-on developer they could trust to build their e-commerce site and keep maintaining it smoothly across time zones.
             </p>
           </div>
 
-          <div class="border-t border-slate-200 pt-10">
-            <p class="text-xs font-medium uppercase tracking-[0.16em] text-dark-green">
-              02 &middot; Approach &amp; outcome
+          <div class="border-t border-slate-200 pt-9">
+            <h2 class="font-display text-3xl font-light text-charcoal">Our approach</h2>
+            <p class="mt-4 text-base leading-relaxed text-muted">
+              Timothy built the Juli&rsquo;s Way e-commerce storefront with straightforward navigation and easy upkeep in mind, then stayed on to handle routine maintenance, product updates, and practical site improvements — freeing the founder to focus on growing her products and customers.
             </p>
-            <h2 class="mt-3 font-display text-3xl font-light text-charcoal">
-              Dependable build and steady upkeep
-            </h2>
-            <p class="mt-5 text-base leading-relaxed text-muted">
-              Timothy built the Juli&rsquo;s Way e-commerce storefront with straightforward structure and maintainability at its core, then supported the store on an ongoing basis—handling routine maintenance, product and content updates, and practical storefront improvements so the business could focus on serving its customers.
-            </p>
-
-            <div class="mt-7 border-l-2 border-charcoal bg-off-white p-5 text-sm leading-relaxed text-muted">
-              <strong class="font-medium text-charcoal">Honest reporting standard:</strong> We do not publish estimated or fabricated sales figures. Confirmed dates and live storefront screenshots will be added here once approved by Juli&rsquo;s Way.
-            </div>
           </div>
         </div>
 
-        <aside class="lg:col-span-5" data-reveal data-delay="1">
-          <div class="border-t-2 border-charcoal pt-7 lg:sticky lg:top-28">
-            <h2 class="font-display text-2xl font-light text-charcoal">Our responsibilities</h2>
-            <p class="mt-2 text-sm text-muted">
-              Core scope delivered by founder Timothy Iloba:
-            </p>
-            <ul class="mt-6 divide-y divide-slate-200 border-y border-slate-200 text-sm text-charcoal">
-              <li class="py-4">E-commerce website build and storefront implementation</li>
-              <li class="py-4">Ongoing technical maintenance and site reliability care</li>
-              <li class="py-4">Product, page, and content updates as the store evolved</li>
-              <li class="py-4">Direct remote collaboration across Nigeria and US time zones</li>
+        <aside class="lg:col-span-5" data-reveal>
+          <div class="border-t-2 border-charcoal pt-6">
+            <h2 class="font-display text-2xl font-light text-charcoal">What we handled</h2>
+            <ul class="mt-5 divide-y divide-slate-200 border-y border-slate-200 text-sm text-charcoal">
+              <li class="py-4">E-commerce website design and build</li>
+              <li class="py-4">Ongoing technical maintenance and updates</li>
+              <li class="py-4">Product and page content updates as the brand grew</li>
+              <li class="py-4">Direct remote support across Nigeria and US time zones</li>
             </ul>
           </div>
         </aside>
@@ -144,22 +107,22 @@ import { JULIS_WAY_TESTIMONIAL } from '../../data/site';
     </div>
   </section>
 
-  <!-- Full-bleed dark Juli's Way client video testimonial -->
-  <section data-dark-surface class="bg-charcoal py-20 text-white md:py-28">
+  <!-- Juli's Way client video testimonial -->
+  <section data-dark-surface class="bg-charcoal py-16 text-white md:py-24">
     <div class="site-container">
       <VideoTestimonial testimonial={JULIS_WAY_TESTIMONIAL} variant="dark" />
     </div>
   </section>
 
-  <!-- Next project + CTA -->
-  <section class="border-t border-slate-200 bg-off-white py-20">
+  <!-- Next project & CTA -->
+  <section class="border-t border-slate-200 bg-off-white py-16">
     <div class="site-container">
       <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-        <div class="border-b border-slate-300 pb-10 lg:col-span-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-12">
-          <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">Next case study</p>
-          <h2 class="mt-3 font-display text-3xl font-light text-charcoal">Vegan Yes (London, UK)</h2>
+        <div class="border-b border-slate-200 pb-10 lg:col-span-6 lg:border-b-0 lg:border-r lg:pb-0 lg:pr-12">
+          <p class="text-sm font-medium text-muted">Next case study</p>
+          <h2 class="mt-2 font-display text-3xl font-light text-charcoal">Vegan Yes (London, UK)</h2>
           <p class="mt-3 max-w-md text-base text-muted">
-            TikTok and Instagram growth (114 &rarr; 1,500+ followers and 50+ founder-reported walk-ins, Jul 2025&ndash;May 2026) with a video testimonial from Chef Mauro.
+            114 to 1,500+ TikTok followers and 50+ walk-in customers reported from social outreach (July 2025 &ndash; May 2026), with a video review from Chef Mauro.
           </p>
           <div class="mt-6">
             <ArrowButton href="/work/vegan-yes/" label="View Vegan Yes" surface="light" />
@@ -167,19 +130,17 @@ import { JULIS_WAY_TESTIMONIAL } from '../../data/site';
         </div>
 
         <div class="lg:col-span-6 lg:pl-6">
-          <p class="text-xs font-medium uppercase tracking-[0.16em] text-dark-green">
-            Start a project
-          </p>
-          <h2 class="mt-3 font-display text-3xl font-light text-charcoal">
-            Need an e-commerce storefront built or supported?
+          <p class="text-sm font-medium text-dark-green">Start a project</p>
+          <h2 class="mt-2 font-display text-3xl font-light text-charcoal">
+            Need an e-commerce store built or looked after?
           </h2>
           <p class="mt-3 max-w-md text-base text-muted">
-            Tell us about your store and what kind of ongoing technical help you need.
+            Tell us about your storefront and what kind of ongoing help you need.
           </p>
           <div class="mt-6">
             <ArrowButton
               href="/contact/?service=ecommerce-website-support"
-              label="Discuss your storefront"
+              label="Discuss your store"
               surface="light"
             />
           </div>

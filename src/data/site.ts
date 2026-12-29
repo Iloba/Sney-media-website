@@ -7,9 +7,9 @@ export const SITE = {
   country: 'Nigeria',
   founder: 'Timothy Iloba',
   year: 2026,
-  defaultTitle: 'Sney Media Ltd — Websites, Social Media & E-commerce Support',
+  defaultTitle: 'Sney Media — Websites, Social Media & E-commerce Support',
   defaultDescription:
-    'Sney Media Ltd is a Nigerian-registered digital agency serving international businesses with websites, social media management, and e-commerce support.',
+    'Sney Media Ltd is a founder-led digital agency in Nigeria helping ambitious businesses in the UK, US, and worldwide grow through websites, social media, and e-commerce support.',
   ogImage: '/images/og-share.png',
 } as const;
 
@@ -23,7 +23,6 @@ export const NAV_LINKS = [
 export interface ServiceItem {
   id: string;
   slug: string;
-  number: string;
   title: string;
   summary: string;
   outcomes: string[];
@@ -35,74 +34,68 @@ export const SERVICES: ServiceItem[] = [
   {
     id: 'website-design-development',
     slug: 'website-design-development',
-    number: '01',
     title: 'Website design & development',
     summary:
-      'Responsive marketing websites and e-commerce storefronts built for clarity, fast loading, and real business enquiries.',
+      'Clear, responsive websites and e-commerce storefronts built to turn visitors into enquiries and customers.',
     outcomes: [
-      'Clear structure and messaging that explain what you offer without friction',
-      'Responsive layouts tested across mobile, tablet, and desktop screens',
-      'Accessible, fast-loading builds designed to convert visitors into leads or customers',
-      'Clean e-commerce storefront setup with straightforward product management',
+      'Thoughtful structure and plain messaging that make your offer immediately clear',
+      'Responsive builds tested properly across mobile, tablet, and desktop',
+      'Fast, accessible pages focused on enquiries, bookings, or sales',
+      'Straightforward e-commerce setup that is easy to run day to day',
     ],
     idealFor:
-      'Growing businesses launching a new site, replacing an outdated storefront, or improving how visitors turn into enquiries.',
-    ctaLabel: 'Discuss a website project',
+      'Growing businesses launching a new site, replacing an outdated store, or turning more website visits into real enquiries.',
+    ctaLabel: 'Start a website project',
   },
   {
     id: 'social-media-management',
     slug: 'social-media-management',
-    number: '02',
     title: 'Social media management',
     summary:
-      'Practical strategy, content planning, short-form editing, consistent publishing, and plain-English reporting across TikTok and Instagram.',
+      'Hands-on strategy, content planning, short-form editing, publishing, and plain-English reporting across TikTok and Instagram.',
     outcomes: [
-      'Channel strategy shaped around your real audience and business goals',
-      'Monthly content planning and short-form video/photo editing from your raw clips',
-      'Consistent publishing cadence tailored to platform habits and local discovery',
-      'Honest monthly reporting focused on audience growth and real customer response',
+      'Channel strategy shaped around your real customers and local discovery',
+      'Consistent short-form video and photo editing from clips you capture on your phone',
+      'Steady publishing rhythm built for long-term audience growth',
+      'Clear monthly updates focused on audience response and real business impact',
     ],
     idealFor:
-      'Hospitality, vegan, ethical, and independent consumer brands that want consistent social growth without hiring an in-house team.',
-    ctaLabel: 'Discuss social media management',
+      'Hospitality, vegan, ethical, and independent brands that want steady social growth without hiring a full in-house team.',
+    ctaLabel: 'Discuss social media',
   },
   {
     id: 'ecommerce-website-support',
     slug: 'ecommerce-website-support',
-    number: '03',
     title: 'E-commerce website support',
     summary:
-      'Reliable ongoing maintenance, product and content updates, and practical storefront improvements so your shop stays accurate and dependable.',
+      'Dependable ongoing maintenance, product and content updates, and practical improvements so your store always runs smoothly.',
     outcomes: [
-      'Routine updates, bug fixes, and storefront maintenance handled promptly',
-      'Product additions, seasonal collections, and landing-page content updates',
-      'Usability, mobile checkout, and page-speed improvements over time',
+      'Routine updates, fixes, and technical upkeep handled promptly',
+      'New products, seasonal pages, and catalogue changes published cleanly',
+      'Ongoing mobile, speed, and checkout improvements over time',
       'Direct communication with the developer who knows your storefront',
     ],
     idealFor:
-      'Online retailers who need a dependable technical partner to maintain and improve their store week to week.',
-    ctaLabel: 'Discuss e-commerce support',
+      'Online shops that want a reliable technical partner keeping their store accurate, fast, and dependable.',
+    ctaLabel: 'Discuss store support',
   },
 ];
 
 export const PROCESS_STEPS = [
   {
-    step: '01',
-    title: 'Understand the business',
+    title: 'Understand your business',
     description:
-      'We start by learning how your business works, who you want to reach, what is currently getting in the way, and what a meaningful result looks like for you.',
+      'We start by listening — learning what you sell, who you want to reach, what is slowing growth down, and what a good result looks like for you.',
   },
   {
-    step: '02',
-    title: 'Design the plan',
+    title: 'Build a clear plan',
     description:
-      'We agree on a clear scope, realistic priorities, and simple remote workflows—whether that means structuring a new storefront or setting up a weekly content rhythm.',
+      'We agree on a realistic scope, simple remote workflows, and practical priorities — whether that is structuring a storefront or setting a weekly publishing rhythm.',
   },
   {
-    step: '03',
-    title: 'Deliver and improve',
+    title: 'Deliver and refine',
     description:
-      'We build, edit, publish, and refine based on real audience and customer feedback. You stay informed in plain language at every stage.',
+      'We build, edit, publish, and keep improving based on how real customers respond. You always know what is happening in plain English.',
   },
 ] as const;
 
@@ -125,7 +118,7 @@ export const CHEF_MAURO_TESTIMONIAL: VideoTestimonialData = {
   speaker: 'Chef Mauro',
   business: 'Vegan Yes',
   location: 'London, UK',
-  context: 'TikTok & Instagram management • 8-month collaboration',
+  context: 'TikTok & Instagram management · July 2025 – May 2026',
   videoSrc: '/media/chef-mauro-testimonial.mp4',
   posterSrc: '/media/chef-mauro-poster.jpg',
   posterWidth: 540,

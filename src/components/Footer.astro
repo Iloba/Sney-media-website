@@ -4,9 +4,9 @@ import ArrowButton from './ArrowButton.astro';
 ---
 
 <footer class="border-t border-slate-200 bg-white text-charcoal">
-  <div class="site-container py-16 md:py-24">
+  <div class="site-container py-14 md:py-20">
     <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
-      <!-- Editorial brand column -->
+      <!-- Brand column -->
       <div class="lg:col-span-5">
         <a href="/" class="inline-block focus-visible:outline-dark-green">
           <img
@@ -14,26 +14,24 @@ import ArrowButton from './ArrowButton.astro';
             alt="Sney Media Limited"
             width="186"
             height="129"
-            class="h-10 w-auto object-contain"
+            class="h-11 w-auto object-contain"
             loading="lazy"
             decoding="async"
           />
         </a>
-        <p class="mt-6 max-w-sm font-display text-[1.6rem] font-light leading-[1.28] text-charcoal">
-          Practical websites, social media, and e-commerce support for ambitious businesses.
+        <p class="mt-5 max-w-sm font-display text-[1.55rem] font-light leading-[1.28] text-charcoal">
+          Websites, social media, and e-commerce support for ambitious brands.
         </p>
         <div class="mt-6">
           <ArrowButton href="/contact/" label="Start a conversation" surface="light" size="sm" />
         </div>
       </div>
 
-      <!-- Structured columns -->
+      <!-- Links & details -->
       <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:pl-8">
         <div>
-          <h2 class="font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
-            Navigation
-          </h2>
-          <ul class="mt-5 space-y-3 text-[15px]">
+          <h2 class="font-sans text-sm font-medium text-muted">Explore</h2>
+          <ul class="mt-4 space-y-3 text-[15px]">
             {
               NAV_LINKS.map((link) => (
                 <li>
@@ -47,10 +45,8 @@ import ArrowButton from './ArrowButton.astro';
         </div>
 
         <div>
-          <h2 class="font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
-            Case studies
-          </h2>
-          <ul class="mt-5 space-y-3 text-[15px]">
+          <h2 class="font-sans text-sm font-medium text-muted">Case studies</h2>
+          <ul class="mt-4 space-y-3 text-[15px]">
             <li>
               <a
                 href="/work/vegan-yes/"
@@ -71,10 +67,8 @@ import ArrowButton from './ArrowButton.astro';
         </div>
 
         <div class="col-span-2 sm:col-span-1">
-          <h2 class="font-sans text-xs font-medium uppercase tracking-[0.14em] text-muted">
-            Company
-          </h2>
-          <div class="mt-5 space-y-2.5 text-sm leading-relaxed text-muted">
+          <h2 class="font-sans text-sm font-medium text-muted">Company</h2>
+          <div class="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
             <p class="font-medium text-charcoal">{SITE.name}</p>
             <p>{SITE.country} &middot; {SITE.rcNumber}</p>
             <p>
@@ -96,10 +90,10 @@ import ArrowButton from './ArrowButton.astro';
     </div>
 
     <div
-      class="mt-16 flex flex-col gap-3 border-t border-slate-200 pt-7 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
+      class="mt-14 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between"
     >
       <p>&copy; {SITE.year} {SITE.name}. Registered in {SITE.country} ({SITE.rcNumber}).</p>
-      <p>Remote international collaboration across UK, US &amp; global time zones.</p>
+      <p>Working remotely with clients in the UK, US, and worldwide.</p>
     </div>
   </div>
 </footer>

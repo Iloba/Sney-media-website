@@ -1,0 +1,39 @@
+---
+import { EDITORIAL_IMAGES, type ImageSlotId } from '../data/images';
+
+interface Props {
+  slot: ImageSlotId;
+  class?: string;
+  imgClass?: string;
+  priority?: boolean;
+  sizes?: string;
+}
+
+const {
+  slot,
+  class: wrapperClass = '',
+  imgClass = '',
+  priority = false,
+  sizes = '(min-width: 1024px) 50vw, 100vw',
+} = Astro.props;
+
+const image = EDITORIAL_IMAGES[slot];
+---
+
+<div
+  class:list={['relative overflow-hidden bg-slate-100', wrapperClass]}
+  style={`aspect-ratio: ${image.aspectRatio};`}
+>
+  <img
+    src={image.src}
+    alt={image.alt}
+    width={image.recommendedWidth}
+    height={image.recommendedHeight}
+    sizes={sizes}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding={priority ? 'sync' : 'async'}
+    fetchpriority={priority ? 'high' : undefined}
+    style={image.objectPosition ? `object-position: ${image.objectPosition};` : undefined}
+    class:list={['h-full w-full object-cover', imgClass]}
+  />
+</div>

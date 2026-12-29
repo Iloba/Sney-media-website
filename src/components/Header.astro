@@ -15,7 +15,7 @@ function isActive(href: string): boolean {
 >
   <div
     id="site-header-inner"
-    class="site-container flex items-center justify-between gap-6 py-4 transition-all duration-300 md:py-6"
+    class="site-container flex items-center justify-between gap-6 py-4 transition-all duration-300 md:py-5"
   >
     <a
       href="/"
@@ -27,13 +27,13 @@ function isActive(href: string): boolean {
         alt="Sney Media Limited"
         width="186"
         height="129"
-        class="h-9 w-auto object-contain sm:h-10"
+        class="h-11 w-auto object-contain sm:h-12"
         decoding="async"
         fetchpriority="high"
       />
     </a>
 
-    <!-- Desktop navigation: clean minimal editorial spacing + tactile pill CTA -->
+    <!-- Desktop navigation -->
     <nav class="hidden items-center gap-10 md:flex" aria-label="Primary navigation">
       <ul class="flex items-center gap-8">
         {
@@ -45,8 +45,8 @@ function isActive(href: string): boolean {
                   href={link.href}
                   aria-current={active ? 'page' : undefined}
                   class:list={[
-                    'sm-nav-link text-[15px] font-medium transition-colors',
-                    active ? 'text-dark-green' : 'text-charcoal hover:text-dark-green',
+                    'sm-nav-link text-[15px] font-normal transition-colors',
+                    active ? 'font-medium text-dark-green' : 'text-charcoal hover:text-dark-green',
                   ]}
                 >
                   {link.label}
@@ -78,7 +78,7 @@ function isActive(href: string): boolean {
       </a>
     </nav>
 
-    <!-- Mobile menu trigger -->
+    <!-- Mobile menu button -->
     <button
       id="mobile-menu-toggle"
       type="button"
@@ -116,7 +116,7 @@ function isActive(href: string): boolean {
     </button>
   </div>
 
-  <!-- Mobile editorial drawer -->
+  <!-- Mobile drawer -->
   <nav
     id="mobile-menu"
     class="hidden border-t border-slate-200 bg-white md:hidden"
@@ -185,7 +185,6 @@ function isActive(href: string): boolean {
     link.addEventListener('click', () => setMenuOpen(false));
   });
 
-  // Smart scroll-aware compact header (inspired by thisisdigital.co.uk)
   let lastY = window.scrollY;
   window.addEventListener(
     'scroll',
@@ -196,13 +195,13 @@ function isActive(href: string): boolean {
         if (y > 24) {
           header.classList.add('border-slate-200/90');
           header.classList.remove('border-transparent');
-          headerInner.classList.remove('md:py-6');
-          headerInner.classList.add('md:py-3.5');
+          headerInner.classList.remove('md:py-5');
+          headerInner.classList.add('md:py-3');
         } else {
           header.classList.remove('border-slate-200/90');
           header.classList.add('border-transparent');
-          headerInner.classList.add('md:py-6');
-          headerInner.classList.remove('md:py-3.5');
+          headerInner.classList.add('md:py-5');
+          headerInner.classList.remove('md:py-3');
         }
 
         if (!isMenuOpen && y > window.innerHeight * 0.65 && y > lastY + 6) {
