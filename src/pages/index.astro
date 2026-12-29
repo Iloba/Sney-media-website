@@ -53,19 +53,19 @@ const SERVICE_SHORT_CTA: Record<string, string> = {
         <!-- Right asymmetrical two-image editorial composition -->
         <div class="lg:col-span-6">
           <div class="grid grid-cols-12 items-end gap-4 sm:gap-5">
-            <div class="col-span-7">
+            <div class="col-span-6">
               <EditorialImage
                 slot="heroPrimary"
                 priority
-                sizes="(min-width: 1024px) 28vw, 58vw"
+                sizes="(min-width: 1024px) 24vw, 48vw"
                 imgClass="transition-transform duration-700 ease-out hover:scale-[1.02]"
               />
             </div>
-            <div class="col-span-5 pb-6 sm:pb-10">
+            <div class="col-span-6 pb-6 sm:pb-10">
               <EditorialImage
                 slot="heroSecondary"
                 priority
-                sizes="(min-width: 1024px) 20vw, 40vw"
+                sizes="(min-width: 1024px) 24vw, 48vw"
                 imgClass="transition-transform duration-700 ease-out hover:scale-[1.02]"
               />
             </div>
@@ -83,14 +83,9 @@ const SERVICE_SHORT_CTA: Record<string, string> = {
   >
     <div class="site-container">
       <div class="mx-auto max-w-4xl text-center" data-reveal>
-        <p class="inline-flex items-center justify-center gap-2.5 text-sm font-medium text-slate-300">
-          <span class="h-2 w-2 shrink-0 rounded-full bg-brand-green" aria-hidden="true"></span>
-          <span>An international digital agency</span>
-        </p>
-
         <h2
           id="manifesto-heading"
-          class="mt-6 font-display text-[1.9rem] font-light leading-[1.22] tracking-[-0.02em] text-white sm:text-4xl lg:text-[3rem]"
+          class="font-display text-[1.9rem] font-light leading-[1.22] tracking-[-0.02em] text-white sm:text-4xl lg:text-[3rem]"
         >
           We combine web development and social media for{' '}
           <span class="sm-underline">growing</span> businesses that want real customers, not busywork.
@@ -115,13 +110,9 @@ const SERVICE_SHORT_CTA: Record<string, string> = {
         data-reveal
       >
         <div class="max-w-2xl">
-          <p class="inline-flex items-center gap-2.5 text-sm font-medium text-dark-green">
-            <span class="h-2 w-2 rounded-full bg-brand-green" aria-hidden="true"></span>
-            <span>Selected work</span>
-          </p>
           <h2
             id="work-heading"
-            class="mt-3 font-display text-3xl font-light leading-[1.14] text-charcoal sm:text-5xl"
+            class="font-display text-3xl font-light leading-[1.14] text-charcoal sm:text-5xl"
           >
             Real projects built to bring in business.
           </h2>
@@ -138,10 +129,10 @@ const SERVICE_SHORT_CTA: Record<string, string> = {
               sizes="(min-width: 1024px) 56vw, 100vw"
               imgClass="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
-            <div class="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-black/85 via-black/30 to-black/10 p-6 sm:p-9">
-              <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-medium text-white/90">
-                <span>Vegan Yes &middot; London, UK</span>
-                <span class="text-emerald-300">July 2025 &ndash; May 2026</span>
+            <div class="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-black/90 via-black/35 to-black/20 p-6 sm:p-9">
+              <div class="flex flex-wrap items-center justify-between gap-3 text-xs font-medium text-white">
+                <span class="bg-black/55 px-2.5 py-1 backdrop-blur-xs">Vegan Yes &middot; London, UK</span>
+                <span class="bg-black/55 px-2.5 py-1 text-emerald-300 backdrop-blur-xs">July 2025 &ndash; May 2026</span>
               </div>
 
               <div class="max-w-xl text-white">
@@ -180,9 +171,9 @@ const SERVICE_SHORT_CTA: Record<string, string> = {
               sizes="(min-width: 1024px) 40vw, 100vw"
               imgClass="transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
-            <div class="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-black/85 via-black/35 to-black/15 p-6 sm:p-8">
-              <div class="flex items-center justify-between text-xs font-medium text-white/90">
-                <span>Juli&rsquo;s Way &middot; United States</span>
+            <div class="absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-black/90 via-black/45 to-black/15 p-6 sm:p-8">
+              <div class="flex items-center justify-between text-xs font-medium text-white">
+                <span class="bg-black/55 px-2.5 py-1 backdrop-blur-xs">Juli&rsquo;s Way &middot; United States</span>
                 <span class="h-2 w-2 rounded-full bg-accent-red" aria-hidden="true"></span>
               </div>
 
@@ -265,13 +256,9 @@ const SERVICE_SHORT_CTA: Record<string, string> = {
     <div class="site-container">
       <div class="grid grid-cols-1 gap-6 pb-10 lg:grid-cols-12 lg:items-end" data-reveal>
         <div class="lg:col-span-7">
-          <p class="inline-flex items-center gap-2.5 text-sm font-medium text-dark-green">
-            <span class="h-2 w-2 rounded-full bg-brand-green" aria-hidden="true"></span>
-            <span>Services</span>
-          </p>
           <h2
             id="services-heading"
-            class="mt-3 font-display text-3xl font-light leading-[1.14] text-charcoal sm:text-5xl"
+            class="font-display text-3xl font-light leading-[1.14] text-charcoal sm:text-5xl"
           >
             Focused digital work, handled directly.
           </h2>
