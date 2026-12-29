@@ -40,13 +40,13 @@ export const EDITORIAL_IMAGES: Record<ImageSlotId, EditorialImageConfig> = {
   },
   heroSecondary: {
     id: 'heroSecondary',
-    src: '/images/slots/hero-secondary.jpg',
-    filename: 'public/images/slots/hero-secondary.jpg',
+    src: '/images/slots/hero-secondary.webp',
+    filename: 'public/images/slots/hero-secondary.webp',
     placement: 'Homepage hero — secondary offset landscape image',
-    recommendedWidth: 1200,
-    recommendedHeight: 900,
+    recommendedWidth: 1448,
+    recommendedHeight: 1086,
     aspectRatio: '4 / 3',
-    alt: 'Creative digital strategy and web design workspace',
+    alt: 'Smartphone notification showing a new online store order received, representing e-commerce growth',
     objectPosition: 'center center',
   },
   servicesFeature: {
