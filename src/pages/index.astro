@@ -85,7 +85,7 @@ const SERVICE_SHORT_CTA: Record<string, string> = {
       <div class="mx-auto max-w-4xl text-center" data-reveal>
         <p class="inline-flex items-center justify-center gap-2.5 text-sm font-medium text-slate-300">
           <span class="h-2 w-2 shrink-0 rounded-full bg-brand-green" aria-hidden="true"></span>
-          <span>A founder-led digital agency working internationally</span>
+          <span>An international digital agency</span>
         </p>
 
         <h2
@@ -260,41 +260,7 @@ const SERVICE_SHORT_CTA: Record<string, string> = {
     </div>
   </section>
 
-  <!-- 4. Prominent Client Video Testimonials -->
-  <section
-    data-dark-surface
-    aria-labelledby="testimonials-heading"
-    class="bg-charcoal py-18 text-white md:py-24"
-  >
-    <div class="site-container">
-      <div
-        class="mb-12 flex flex-col justify-between gap-4 border-b border-white/15 pb-7 md:flex-row md:items-end"
-        data-reveal
-      >
-        <div>
-          <p class="inline-flex items-center gap-2.5 text-sm font-medium text-emerald-400">
-            <span class="h-2 w-2 rounded-full bg-brand-green" aria-hidden="true"></span>
-            <span>Client stories</span>
-          </p>
-          <h2 id="testimonials-heading" class="mt-3 font-display text-3xl font-light sm:text-4xl">
-            Hear directly from the people we work with.
-          </h2>
-        </div>
-        <p class="max-w-sm text-sm text-slate-400">
-          Click either video to watch with captions, or open the full transcript underneath.
-        </p>
-      </div>
-
-      <div class="space-y-16 md:space-y-20">
-        <VideoTestimonial testimonial={CHEF_MAURO_TESTIMONIAL} variant="dark" />
-        <div class="border-t border-white/15 pt-16 md:pt-20">
-          <VideoTestimonial testimonial={JULIS_WAY_TESTIMONIAL} variant="dark" reverse />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Services — Large landscape creative visual + clean editorial list -->
+  <!-- 4. Services — Large landscape creative visual + clean editorial list -->
   <section aria-labelledby="services-heading" class="bg-off-white py-16 md:py-24">
     <div class="site-container">
       <div class="grid grid-cols-1 gap-6 pb-10 lg:grid-cols-12 lg:items-end" data-reveal>
@@ -355,6 +321,40 @@ const SERVICE_SHORT_CTA: Record<string, string> = {
     </div>
   </section>
 
+  <!-- 5. Prominent Client Video Testimonials -->
+  <section
+    data-dark-surface
+    aria-labelledby="testimonials-heading"
+    class="bg-charcoal py-18 text-white md:py-24"
+  >
+    <div class="site-container">
+      <div
+        class="mb-12 flex flex-col justify-between gap-4 border-b border-white/15 pb-7 md:flex-row md:items-end"
+        data-reveal
+      >
+        <div>
+          <p class="inline-flex items-center gap-2.5 text-sm font-medium text-emerald-400">
+            <span class="h-2 w-2 rounded-full bg-brand-green" aria-hidden="true"></span>
+            <span>Client stories</span>
+          </p>
+          <h2 id="testimonials-heading" class="mt-3 font-display text-3xl font-light sm:text-4xl">
+            Hear directly from the people we work with.
+          </h2>
+        </div>
+        <p class="max-w-sm text-sm text-slate-400">
+          Click either video to watch with captions, or open the full transcript underneath.
+        </p>
+      </div>
+
+      <div class="space-y-16 md:space-y-20">
+        <VideoTestimonial testimonial={CHEF_MAURO_TESTIMONIAL} variant="dark" />
+        <div class="border-t border-white/15 pt-16 md:pt-20">
+          <VideoTestimonial testimonial={JULIS_WAY_TESTIMONIAL} variant="dark" reverse />
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 6. How We Work — Compact asymmetrical remote workflow -->
   <section aria-labelledby="process-heading" class="bg-white py-16 md:py-24">
     <div class="site-container">
@@ -409,11 +409,10 @@ const SERVICE_SHORT_CTA: Record<string, string> = {
             id="about-heading"
             class="mt-3 font-display text-3xl font-light leading-[1.15] text-charcoal sm:text-4xl"
           >
-            Founder-led, practical, and built for international clients.
+            Practical digital work, built for international clients.
           </h2>
           <p class="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-            {SITE.name} ({SITE.rcNumber}) is a Nigerian-registered digital agency founded and led by{' '}
-            <strong class="font-medium text-charcoal">{SITE.founder}</strong>. Because web development and social media live under one roof, your website and content work toward the same goal.
+            {SITE.name} ({SITE.rcNumber}) is a Nigerian-registered digital agency serving businesses across the UK, US, and worldwide. Because web development and social media live under one roof, your website and content work toward the same goal.
           </p>
           <p class="mt-4 text-base leading-relaxed text-muted">
             When you get in touch, you speak directly with the person planning your work and building it — no layers of account managers, just clear communication and steady execution.

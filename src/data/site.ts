@@ -9,7 +9,7 @@ export const SITE = {
   year: 2026,
   defaultTitle: 'Sney Media — Websites, Social Media & E-commerce Support',
   defaultDescription:
-    'Sney Media Ltd is a founder-led digital agency in Nigeria helping ambitious businesses in the UK, US, and worldwide grow through websites, social media, and e-commerce support.',
+    'Sney Media Ltd is a digital agency in Nigeria helping ambitious businesses in the UK, US, and worldwide grow through websites, social media, and e-commerce support.',
   ogImage: '/images/og-share.png',
 } as const;
 

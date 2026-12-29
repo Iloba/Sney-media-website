@@ -181,21 +181,21 @@
   transform-origin: left;
 }
 
-/* Subtle below-the-fold scroll reveal — always visible if JS fails or reduced motion is on */
+/* Snappy, subtle below-the-fold reveal — always visible if JS fails or reduced motion is on */
 [data-reveal].reveal-pending {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(10px);
 }
 
 [data-reveal='scale'].reveal-pending {
   opacity: 0;
-  transform: scale(1.02);
+  transform: scale(1.015);
 }
 
 [data-reveal].reveal-ready {
   transition:
-    opacity 440ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-reveal].is-visible {
